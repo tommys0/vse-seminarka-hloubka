@@ -232,24 +232,24 @@ Fáze 0
 - [x] Hned vystavit třídy z kontraktu (`HerniSvet`, `Lokalita`, `Predmet`, `Objekt`, `Pruchod`, `Inventar`) i s prázdnými metodami, ať se na ně můžou ostatní napojit.
 
 Model
-- [ ] `Lokalita`: ID, název, popis, sousedé, příznak cíle.
-- [ ] `Predmet`: ID, název, popis, skrytý ano/ne, kdo ho odhalí, příznak po prohlédnutí.
-- [ ] `Objekt`: ID, název, popis, lokalita, příznak po prohlédnutí.
-- [ ] `Pruchod`: odkud, kam, podmínka, hláška při zablokování. Metoda `jeProchozi(HerniSvet)`.
-- [ ] `Inventar`: kapacita 4, `pridej`, `odeber`, `obsahuje`, `jePlny`, výpis „Máš u sebe (2/4): páčidlo, zápisník.“
-- [ ] `HerniSvet`: všechny metody z kontraktu (kap. 3), stav hry na jednom místě.
+- [x] `Lokalita`: ID, název, popis, sousedé, příznak cíle.
+- [x] `Predmet`: ID, název, popis, skrytý ano/ne, kdo ho odhalí, příznak po prohlédnutí.
+- [x] `Objekt`: ID, název, popis, lokalita, příznak po prohlédnutí.
+- [x] `Pruchod`: odkud, kam, podmínka, hláška při zablokování. Metoda `jeProchozi(HerniSvet)`.
+- [x] `Inventar`: kapacita 4, `pridej`, `odeber`, `obsahuje`, `jePlny`, výpis „Máš u sebe (2/4): páčidlo, zápisník.“
+- [x] `HerniSvet`: všechny metody z kontraktu (kap. 3), stav hry na jednom místě.
 
 Pravidla
-- [ ] Logika pohybu (kap. 6.1): kontrola souseda, průchodu a kyslíku. Zablokované průchody:
+- [x] Logika pohybu (kap. 6.1): kontrola souseda, průchodu a kyslíku. Zablokované průchody:
   - kajuta ↔ predni (dokud nejsou dveře otevřené, trvale po otevření),
   - zadni → strojovna (potřeba `pristroj` v inventáři **a** kapitán nejde s hráčem, kontroluje se při každém vstupu, ven jde vždy),
   - zadni → kapsle (potřeba `jistic_zapnuty`, trvale po zapnutí).
-- [ ] Kyslík (kap. 6.5): 1 za přesun, 2 s kapitánem, 2 za špatný kód, +10 svíčka, bez horního limitu, okamžitá prohra při `<= 0` (i po příchodu do kapsle).
-- [ ] Příznaky světa a jejich kontrola v podmínkách.
-- [ ] Skryté předměty: odhalení přes `prohledni palanda` / `prohledni skrinka`.
-- [ ] Odložení přístroje ve strojovně zakázáno: „Pod vodou si dýchací přístroj sundat nemůžeš.“
-- [ ] Spotřebované předměty (svíčka, lékárnička) mizí ze hry.
-- [ ] Unit testy: průchody, kapacita inventáře, cena kyslíku, prohra při 0, strojovna s kapitánem.
+- [x] Kyslík (kap. 6.5): 1 za přesun, 2 s kapitánem, 2 za špatný kód, +10 svíčka, bez horního limitu, okamžitá prohra při `<= 0` (i po příchodu do kapsle).
+- [x] Příznaky světa a jejich kontrola v podmínkách.
+- [x] Skryté předměty: odhalení přes `prohledni palanda` / `prohledni skrinka`.
+- [x] Odložení přístroje ve strojovně zakázáno: „Pod vodou si dýchací přístroj sundat nemůžeš.“
+- [x] Spotřebované předměty (svíčka, lékárnička) mizí ze hry.
+- [x] Unit testy: průchody, kapacita inventáře, cena kyslíku, prohra při 0, strojovna s kapitánem.
 
 ### Člen C: Parser, příkazy, herní smyčka a konzole
 **Vlastník:** Antonín Hejna | Balíček: `prikaz` | Kapitoly GDD: 6.1 až 6.4, 6.6 (část), 6.8, 9

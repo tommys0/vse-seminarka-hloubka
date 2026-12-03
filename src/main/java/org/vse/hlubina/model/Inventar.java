@@ -14,9 +14,33 @@ public class Inventar {
     public int getKapacita() { return kapacita; }
     public List<Predmet> getPredmety() { return List.copyOf(predmety); }
 
-    public boolean pridej(Predmet predmet) { return false; } // TODO
-    public boolean odeber(String idPredmetu) { return false; } // TODO
-    public boolean obsahuje(String idPredmetu) { return false; } // TODO
-    public boolean jePlny() { return false; } // TODO
-    public String vypis() { return ""; } // TODO
+    /** Vrátí false, když je inventář plný (nebo předmět už v něm je). */
+    public boolean pridej(Predmet predmet) {
+        if (jePlny() || obsahuje(predmet.getId())) {
+            return false;
+        }
+        predmety.add(predmet);
+        return true;
+    }
+
+    public boolean odeber(String idPredmetu) {
+        return predmety.removeIf(p -> p.getId().equals(idPredmetu));
+    }
+
+    public boolean obsahuje(String idPredmetu) {
+        return predmety.stream().anyMatch(p -> p.getId().equals(idPredmetu));
+    }
+
+    public boolean jePlny() {
+        return predmety.size() >= kapacita;
+    }
+
+    /** Např. „Máš u sebe (2/4): páčidlo, zápisník.“ */
+    public String vypis() {
+        if (predmety.isEmpty()) {
+            return "Nemáš u sebe nic.";
+        }
+        List<String> nazvy = predmety.stream().map(Predmet::getNazev).toList();
+        return "Máš u sebe (" + predmety.size() + "/" + kapacita + "): " + String.join(", ", nazvy) + ".";
+    }
 }
