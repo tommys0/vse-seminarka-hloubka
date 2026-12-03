@@ -374,4 +374,4 @@ Při slučování PR #1 (`feature/b-model` do `main`) vznikl konflikt v souboru 
   ![Konflikt v PR #1](docs/konflikt-pr1-github.png)
 - **Konfliktní soubor `pom.xml`** (řádky 19–26, značky `<<<<<<<`, `=======`, `>>>>>>>`):
   ![Konflikt v pom.xml](docs/konflikt-pom-xml.png)
-- **Řešení:** ponechána verze z `main` (Gson + JUnit 5 + surefire), značky odstraněny, `mvn clean test` prošel. Vyřešeno merge commitem `14cea2f` („Merge branch 'main' ... into feature/b-model“), který je vidět v historii: `git log --graph --oneline` a `git show 14cea2f`.
+- **Řešení:** ponechána verze z `main` (Gson + JUnit 5 + surefire), značky odstraněny, `mvn clean test` prošel. Vyřešeno merge commitem `1d7b33a` („Merge branch 'main' ... into feature/b-model“), který je vidět v historii: `git log --graph --oneline` a `git show 1d7b33a`.
