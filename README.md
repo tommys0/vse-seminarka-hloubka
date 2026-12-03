@@ -226,10 +226,10 @@ Save a load (kap. 8)
 - [ ] Test z příkladu v GDD: páčidlo zůstane v přední chodbě, přístroj už není v torpédové, jistič zapnutý, kyslík 12.
 
 ### Člen B: Model světa a herní pravidla
-**Vlastník:** _doplnit_ | Balíček: `model` | Kapitoly GDD: 2, 3, 4, 6.1 až 6.5
+**Vlastník:** Oleksandr Bilyk | Balíček: `model` | Kapitoly GDD: 2, 3, 4, 6.1 až 6.5
 
 Fáze 0
-- [ ] Hned vystavit třídy z kontraktu (`HerniSvet`, `Lokalita`, `Predmet`, `Objekt`, `Pruchod`, `Inventar`) i s prázdnými metodami, ať se na ně můžou ostatní napojit.
+- [x] Hned vystavit třídy z kontraktu (`HerniSvet`, `Lokalita`, `Predmet`, `Objekt`, `Pruchod`, `Inventar`) i s prázdnými metodami, ať se na ně můžou ostatní napojit.
 
 Model
 - [ ] `Lokalita`: ID, název, popis, sousedé, příznak cíle.
