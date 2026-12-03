@@ -22,7 +22,7 @@ Kompletní zadání: **GDD – Hlubina: útěk z ponorky** (kapitoly v tomto REA
 ## 1. Rychlý přehled hry
 
 - **Svět:** 9 lokalit, 5 přenosných předmětů, 5 objektů, 2 NPC (kapitán Novotný, počítač MARIE), 3 podmíněné průchody.
-- **Cíl:** zapnout jistič ve strojovně, zjistit kód **1987**, v kapsli zadat `zadej 1987`.
+- **Cíl:** zapnout jistič ve strojovně, zjistit **šestimístný kód** (náhodně generovaný při každé nové hře), v kapsli zadat `zadej <kód>`. Kód prozradí ošetřený kapitán nebo ho najdeš v zápisníku důstojníka.
 - **Kyslík:** start 20. Stojí jen úspěšný přesun (1, s kapitánem 2) a špatný kód (2). Prohlížení, sbírání, mluvení a neúspěšné příkazy jsou zdarma. Svíčka +10 (jednou). Při 0 a méně okamžitá prohra.
 - **Konce:** Oba přežili (kapitán jde s hráčem), Sám přežil, Došel kyslík (prohra). Příkaz `konec` je ukončení hry, ne konec příběhu.
 - **Všechen obsah je v datových souborech v `resources`**, program obsahuje jen pravidla (GDD kap. 7).
@@ -120,6 +120,11 @@ public class HerniSvet {
     void zmenKyslik(int delta);                   // kladné i záporné, bez horního limitu
     boolean jeKyslikVycerpan();                   // <= 0
 
+    // kód kapsle (6 číslic, náhodně generovaný při startu nové hry, ukládá se do save)
+    String getSpravnyKod();
+    void setSpravnyKod(String kod);
+    String dosadKod(String text);                 // nahradí v textu {kod} aktuálním kódem (kapitán, zápisník)
+
     // konec hry
     boolean isKonec();
     void ukonciHru(String idKonce);
@@ -181,6 +186,7 @@ public class Marie {
 public class Nacitac {
     HerniSvet nactiSvet();                        // celý svět z resources, jinak výjimka s názvem souboru a záznamu
     Nastaveni getNastaveni();
+    static String vygenerujKod(int delka);        // náhodných `delka` číslic (6), povoleny i úvodní nuly
 }
 
 public class SaveManager {
@@ -206,7 +212,7 @@ Fáze 0
 - [ ] Vytvořit prázdné třídy z kontraktu (kapitola 3) v balíčcích, aby ostatní měli co importovat. Pushnout hned do `main`.
 
 Načítání dat (kap. 7)
-- [ ] `Nastaveni`: počáteční kyslík 20, cena přesunu 1 a 2, trest za špatný kód 2, bonus svíčky 10, kapacita inventáře 4, správný kód 1987, startovní lokalita `kajuta`, úvodní text.
+- [ ] `Nastaveni`: počáteční kyslík 20, cena přesunu 1 a 2, trest za špatný kód 2, bonus svíčky 10, kapacita inventáře 4, délka kódu 6 (kód se při startu hry náhodně vygeneruje, v datech není), startovní lokalita `kajuta`, úvodní text.
 - [ ] `nastaveni.json`
 - [ ] `lokality.json`: 9 lokalit (ID, název, popis, sousedé, výchozí předměty a objekty, příznak cíle). Texty z GDD kap. 3.
 - [ ] `pruchody.json`: 4 podmínky z tabulky v kap. 6.1 (typ podmínky: příznak světa / předmět v inventáři / kapitán nejde s hráčem, hláška při zablokování).
@@ -218,7 +224,7 @@ Načítání dat (kap. 7)
 - [ ] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 
 Save a load (kap. 8)
-- [ ] `UlozenaHra` (DTO): lokalita hráče, kyslík, inventář, umístění předmětů mimo výchozí místo, spotřebované předměty, odhalené skryté předměty, příznaky, stav a lokalita kapitána, stav questů a kroků, které varování MARIE už zazněla.
+- [ ] `UlozenaHra` (DTO): lokalita hráče, kyslík, vygenerovaný kód kapsle, inventář, umístění předmětů mimo výchozí místo, spotřebované předměty, odhalené skryté předměty, příznaky, stav a lokalita kapitána, stav questů a kroků, které varování MARIE už zazněla.
 - [ ] `SaveManager.uloz(název)`: uloží jen změny oproti výchozím datům, přepíše stejný název, bez názvu vrátí „Zadej název uložené hry.“
 - [ ] `SaveManager.nahraj(název)`: stav ze save se aplikuje na čerstvě načtená data. Po načtení vypíše potvrzení, popis lokality a kyslík. Bez názvu vypíše seznam uložených her.
 - [ ] Chyby: neexistující save „Uloženou hru s tímto názvem nemám.“, poškozený „Uloženou hru se nepodařilo načíst.“ (běžící hra pokračuje beze změny).
@@ -269,7 +275,7 @@ Příkazy
 - [ ] `ProhledniPrikaz`: bez parametru popis lokality, s parametrem podrobný popis předmětu/objektu/NPC (v lokalitě nebo inventáři), odhalení skrytých věcí, nastavení příznaků (`videl_zapisnik`, `videl_plaketu`). Neúspěch „Nic takového tu nevidíš.“
 - [ ] `VezmiPrikaz`, `PolozPrikaz`, `InventarPrikaz`: hlášky „Nic takového tu není.“, „Víc toho neuneseš. Nejdřív něco polož.“, „To se vzít nedá.“, „Nic takového u sebe nemáš.“
 - [ ] `PouzijPrikaz`: platné kombinace z `interakce.json` (A), hlášky „To tady nemá žádný účinek.“, „Dveře už jsou otevřené.“ a spol. Napojení na `Kapitan.osetri()` a na kyslík u svíčky.
-- [ ] `ZadejPrikaz`: jen v lokalitě s příznakem cíle, formát 4 číslice („Kód má čtyři číslice.“, kyslík neubude), špatný kód −2 kyslíku, správný kód vyhodnotí konec (kapitán jde s hráčem = „Oba přežili“, jinak „Sám přežil“).
+- [ ] `ZadejPrikaz`: jen v lokalitě s příznakem cíle, formát 6 číslic („Kód má šest číslic.“, kyslík neubude), porovnání s `HerniSvet.getSpravnyKod()`, špatný kód −2 kyslíku, správný kód vyhodnotí konec (kapitán jde s hráčem = „Oba přežili“, jinak „Sám přežil“).
 - [ ] `StavPrikaz` (kyslík a stav kapitána s lokalitou), `NapovedaPrikaz` (seznam příkazů), `KonecPrikaz`.
 - [ ] `UlozPrikaz`, `NahrajPrikaz` jako tenké obaly nad `SaveManager` (A), zablokované během dialogu.
 - [ ] `hlasky.json`: obecné chybové texty a text nápovědy (neznámý příkaz „Tomu nerozumím. Napiš napoveda pro seznam příkazů.“, „Kam chceš jít?“, „Co chceš vzít?“, „S kým chceš mluvit?“ ...).
@@ -283,7 +289,7 @@ Fáze 0
 
 NPC a dialogy
 - [ ] `Npc` (společná třída): ID, jméno, popis, lokalita, stavy.
-- [ ] `Kapitan`: stavy `ZRANENY` → `OSETRENY` → `JDE_S_HRACEM`, kdykoli zpět z `JDE_S_HRACEM` na `OSETRENY` (volba „Počkejte tady“, zůstane v aktuální lokalitě). Když jde s hráčem, je vždy v lokalitě hráče. Ošetření řekne kód 1987.
+- [ ] `Kapitan`: stavy `ZRANENY` → `OSETRENY` → `JDE_S_HRACEM`, kdykoli zpět z `JDE_S_HRACEM` na `OSETRENY` (volba „Počkejte tady“, zůstane v aktuální lokalitě). Když jde s hráčem, je vždy v lokalitě hráče. Ošetření řekne náhodně vygenerovaný kód (do textu se dosadí `{kod}`, viz kap. 3).
 - [ ] `npc.json`, `dialogy.json`: dialogy pro každý ze 3 stavů přesně podle tabulky v kap. 5 (úvodní replika, volby, odpověď, důsledek: spustit quest, změnit stav, odhalit informaci, ukončit dialog). Jednorázové volby (přijetí úkolu) se po splnění už nenabízejí a ostatní se přečíslují od 1.
 - [ ] `Dialog`: `zahaj`, `odpovez(int)`, neplatné číslo nebo text vrátí „Vyber jednu z nabízených možností (1–N).“ a dialog zůstane otevřený. Každý dialog má volbu, která ho ukončí.
 - [ ] `MluvPrikaz` (předá C): „Nikdo takový tu není.“, `mluv marie` vždy funguje.
@@ -297,7 +303,7 @@ MARIE
 Questy (kap. 6.7)
 - [ ] `questy.json` a `QuestManager`: hlavní quest „Uniknout z Kosatky“ (3 kroky: proud ke kapsli, zjistit kód, spustit kapsli), vedlejší „Pomoc kapitánovi“ (začne volbou 2, splní se lékárničkou).
 - [ ] Ošetření kapitána před přijetím questu zapíše quest rovnou jako splněný.
-- [ ] Krok „zjistit kód“ se splní, když kód řekne kapitán, **nebo** když hráč prohlédne zápisník i plaketu.
+- [ ] Krok „zjistit kód“ se splní, když kód řekne kapitán, **nebo** když hráč prohlédne zápisník (ten kód ukazuje také, plaketa je už jen doplňující předmět).
 - [ ] `UkolyPrikaz`: aktivní a splněné questy s odškrtnutými kroky.
 
 Konce hry
@@ -327,12 +333,12 @@ Dělá se, až jsou hotové bloky A až D (společně, nejlépe jeden večer).
 
 | Scénář | Postup | Očekávání |
 | :-- | :-- | :-- |
-| Nejkratší výhra o samotě | páčidlo → dveře → torpédová (přístroj) → zápisník + plaketa (kód) → strojovna (jistič) → kapsle → `zadej 1987` | výhra „Sám přežil“, cena **7** jednotek kyslíku |
+| Nejkratší výhra o samotě | páčidlo → dveře → torpédová (přístroj) → zápisník (kód) → strojovna (jistič) → kapsle → `zadej <kód ze zápisníku>` | výhra „Sám přežil“, cena **7** jednotek kyslíku |
 | Nejkratší výhra s kapitánem | přístroj, jistič, pak lékárnička, kapitán až nakonec | výhra „Oba přežili“, cena **16** |
 | Kapitán hned po ošetření | vzít kapitána hned a jít přes celou loď | asi **22** jednotek, bez svíčky nevyjde |
 | Prohra | chodit zbytečně dokola | při kyslíku ≤ 0 okamžitě prohra, i po příchodu do kapsle před zadáním kódu |
 | Zablokované průchody | `jdi predni` před vypáčením, `jdi strojovna` bez přístroje, se zraněným kapitánem, `jdi kapsle` bez jističe | správná hláška, kyslík neubude |
-| Špatný kód | `zadej 1978`, `zadej 12` | „Nesprávný kód. Systém se resetuje…“ (−2) / „Kód má čtyři číslice.“ (0) |
+| Špatný kód | `zadej` s jiným šestimístným číslem než kód, `zadej 12` | „Nesprávný kód. Systém se resetuje…“ (−2) / „Kód má šest číslic.“ (0) |
 | Plný inventář | vzít 4 předměty a pokusit se o pátý | „Víc toho neuneseš. Nejdřív něco polož.“ |
 | Dialog | `inventar` během dialogu | „Teď mluvíš s kapitánem. Vyber jednu z možností (1–N).“ |
 | Save/load | uložit se vším rozděláno, načíst | stav přesně odpovídá (kap. 8, příklad) |

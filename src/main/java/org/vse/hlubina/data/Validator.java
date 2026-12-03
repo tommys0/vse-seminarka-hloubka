@@ -10,9 +10,7 @@ public class Validator {
         zaporne(n.trestZaSpatnyKod(), "trestZaSpatnyKod", soubor, true);
         zaporne(n.bonusSvicky(), "bonusSvicky", soubor, true);
         zaporne(n.kapacitaInventare(), "kapacitaInventare", soubor, false);
-        if (n.spravnyKod() == null || !n.spravnyKod().matches("\\d{4}")) {
-            throw new DataException(soubor, "spravnyKod", "kód musí mít čtyři číslice");
-        }
+        zaporne(n.delkaKodu(), "delkaKodu", soubor, false);
         if (n.startovniLokalita() == null || n.startovniLokalita().isBlank()) {
             throw new DataException(soubor, "startovniLokalita", "chybí startovní lokalita");
         }
