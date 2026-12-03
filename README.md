@@ -199,7 +199,7 @@ Každý blok je samostatný a dá se dělat paralelně. Do fáze integrace se bl
 > Úkoly v **Fázi 0** jsou startovní a dělají se nejdřív. Zbytek jde paralelně.
 
 ### Člen A: Data, načítání, validace a save/load
-**Vlastník:** _doplnit_ | Balíčky: `data`, `save` | Kapitoly GDD: 7, 8
+**Vlastník:** Tomáš Dvořáček | Balíčky: `data`, `save` | Kapitoly GDD: 7, 8
 
 Fáze 0
 - [ ] Přidat do `pom.xml` Gson a JUnit 5, upravit verzi Javy, pokud je potřeba (aby šlo `mvn test`).
@@ -252,7 +252,7 @@ Pravidla
 - [x] Unit testy: průchody, kapacita inventáře, cena kyslíku, prohra při 0, strojovna s kapitánem.
 
 ### Člen C: Parser, příkazy, herní smyčka a konzole
-**Vlastník:** _doplnit_ | Balíček: `prikaz` | Kapitoly GDD: 6.1 až 6.4, 6.6 (část), 6.8, 9
+**Vlastník:** Antonín Hejna | Balíček: `prikaz` | Kapitoly GDD: 6.1 až 6.4, 6.6 (část), 6.8, 9
 
 Fáze 0
 - [ ] `Prikaz` (interface), `Hra` a `Main` tak, aby spuštění vypsalo úvod a čekalo na vstup (`>`). Pushnout jako první, aby bylo na čem integrovat.
@@ -276,7 +276,7 @@ Příkazy
 - [ ] Unit testy přes `Hra.zpracujVstup(...)`: všechny chybové situace z tabulky v kap. 9 (žádná nesmí změnit stav ani spotřebovat kyslík).
 
 ### Člen D: NPC, dialogy, questy, MARIE a konce hry
-**Vlastník:** _doplnit_ | Balíček: `postavy` | Kapitoly GDD: 5, 6.6, 6.7, konce z kap. 1 a 6.8
+**Vlastník:** Jiří Jež | Balíček: `postavy` | Kapitoly GDD: 5, 6.6, 6.7, konce z kap. 1 a 6.8
 
 Fáze 0
 - [ ] Vystavit `Kapitan`, `Marie`, `Dialog`, `QuestManager` jako prázdné kostry podle kontraktu (kap. 3).
