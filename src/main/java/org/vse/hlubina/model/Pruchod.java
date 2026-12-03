@@ -19,11 +19,16 @@ public class Pruchod {
     public List<Podminka> getPodminky() { return podminky; }
 
     public boolean jeProchozi(HerniSvet svet) {
-        return true; // TODO
+        return hlaskaZablokovani(svet) == null;
     }
 
     /** Hláška první nesplněné podmínky, null když se dá projít. */
     public String hlaskaZablokovani(HerniSvet svet) {
-        return null; // TODO
+        for (Podminka podminka : podminky) {
+            if (!podminka.jeSplnena(svet)) {
+                return podminka.getHlaska();
+            }
+        }
+        return null;
     }
 }

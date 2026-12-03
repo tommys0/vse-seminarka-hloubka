@@ -19,6 +19,10 @@ public class Podminka {
     public String getHlaska() { return hlaska; }
 
     public boolean jeSplnena(HerniSvet svet) {
-        return true; // TODO
+        return switch (typ) {
+            case PRIZNAK -> svet.mamePriznak(hodnota);
+            case PREDMET -> svet.getInventar().obsahuje(hodnota);
+            case KAPITAN_NEJDE -> !svet.kapitanJdeSHracem();
+        };
     }
 }
