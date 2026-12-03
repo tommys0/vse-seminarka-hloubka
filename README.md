@@ -1,8 +1,16 @@
 # Hlubina: útěk z ponorky
 
+**Tým:**
+
+| Jméno | GitHub | Blok |
+| :-- | :-- | :-- |
+| Tomáš Dvořáček | [tommys0](https://github.com/tommys0) | A: data, načítání, save/load |
+| Oleksandr Bilyk | [bublik1812](https://github.com/bublik1812) | B: model světa a pravidla |
+| Antonín Hejna | [ZombomaN68](https://github.com/ZombomaN68) | C: parser, příkazy, herní smyčka |
+| Jiří Jež | [Jurazej](https://github.com/Jurazej) | D: NPC, dialogy, questy, MARIE |
+
 Textová adventura v Javě (VŠE seminářka). Hráč je lodní technik Petr Horák, který musí v potopené ponorce *Kosatka* zprovoznit záchrannou kapsli a uniknout dřív, než mu dojde kyslík. Pokud to zvládne chytře, zachrání i zraněného kapitána.
 
-Tým: Tomáš Dvořáček, Antonín Hejna, Jiří Jež, Oleksandr Bilyk
 Kompletní zadání: **GDD – Hlubina: útěk z ponorky** (kapitoly v tomto README odkazují na jeho číslování).
 
 ---
