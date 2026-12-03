@@ -15,7 +15,7 @@ class NastaveniTest {
         assertEquals(2, n.trestZaSpatnyKod());
         assertEquals(10, n.bonusSvicky());
         assertEquals(4, n.kapacitaInventare());
-        assertEquals("1987", n.spravnyKod());
+        assertEquals(6, n.delkaKodu());
         assertEquals("kajuta", n.startovniLokalita());
         assertFalse(n.uvodniText().isBlank());
     }

@@ -1,6 +1,9 @@
 package org.vse.hlubina.data;
 
-/** Parametry hry z nastaveni.json (GDD kap. 7). Načítá je {@link Nacitac}. */
+/**
+ * Parametry hry z nastaveni.json (GDD kap. 7). Načítá je {@link Nacitac}.
+ * Kód kapsle v datech není, generuje se náhodně při každé nové hře ({@link Nacitac#vygenerujKod}).
+ */
 public record Nastaveni(
         int pocatecniKyslik,
         int cenaPresunu,
@@ -8,7 +11,7 @@ public record Nastaveni(
         int trestZaSpatnyKod,
         int bonusSvicky,
         int kapacitaInventare,
-        String spravnyKod,
+        int delkaKodu,
         String startovniLokalita,
         String uvodniText) {
 }
