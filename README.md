@@ -355,3 +355,15 @@ Dělá se, až jsou hotové bloky A až D (společně, nejlépe jeden večer).
 - Fázi 0 (kostry tříd z kontraktu) pushne každý co nejdřív, ať se ostatní mají na co napojit.
 - Do cizího balíčku nezasahujeme. Pokud potřebuješ změnu, napiš vlastníkovi nebo otevři issue.
 - Změna kontraktu (kapitola 3) se nejdřív domluví v týmu a pak se upraví tento README.
+
+---
+
+## 8. Důkaz vyřešení merge konfliktu
+
+Při slučování PR #1 (`feature/b-model` do `main`) vznikl konflikt v souboru `pom.xml`: větev `feature/b-model` i `main` přidaly stejné závislosti (JUnit 5 a surefire), `main` navíc Gson.
+
+- **Stav na GitHubu před opravou** (PR #1, „This branch has conflicts that must be resolved“, soubor `pom.xml`):
+  ![Konflikt v PR #1](docs/konflikt-pr1-github.png)
+- **Konfliktní soubor `pom.xml`** (řádky 19–26, značky `<<<<<<<`, `=======`, `>>>>>>>`):
+  ![Konflikt v pom.xml](docs/konflikt-pom-xml.png)
+- **Řešení:** ponechána verze z `main` (Gson + JUnit 5 + surefire), značky odstraněny, `mvn clean test` prošel. Vyřešeno merge commitem `14cea2f` („Merge branch 'main' ... into feature/b-model“), který je vidět v historii: `git log --graph --oneline` a `git show 14cea2f`.
