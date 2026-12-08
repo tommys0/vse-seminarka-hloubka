@@ -1,0 +1,23 @@
+[
+  {
+    "id": "oba_prezili",
+    "nazev": "OBA PŘEŽILI",
+    "vyhra": true,
+    "podminka": "kapsle_spustena && kapitan_jde_s_hracem",
+    "text": "Kapsle se se zaduněním odpojila a stoupá k hladině.\nKapitán ti mlčky stiskne rameno."
+  },
+  {
+    "id": "sam_prezil",
+    "nazev": "SÁM PŘEŽIL",
+    "vyhra": true,
+    "podminka": "kapsle_spustena && !kapitan_jde_s_hracem",
+    "text": "Kapsle se se zaduněním odpojila a stoupá k hladině.\nPřežil jsi, ale kapitán zůstal dole v ponorce."
+  },
+  {
+    "id": "dosel_kyslik",
+    "nazev": "DOŠEL KYSLÍK",
+    "vyhra": false,
+    "podminka": "kyslik <= 0",
+    "text": "Kyslík došel. Před očima se ti zatmí a klesáš k podlaze ponorky."
+  }
+]
