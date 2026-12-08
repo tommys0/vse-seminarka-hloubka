@@ -1,0 +1,20 @@
+[
+  {
+    "id": "kapitan",
+    "jmeno": "kapitán Novotný",
+    "popis": "Kapitán ponorky Kosatka. Sedí opřený o konzoli se zlomenou nohou a krvácí.",
+    "vychoziLokalita": "ridici",
+    "stavy": ["ZRANENY", "OSETRENY", "JDE_S_HRACEM"],
+    "vychoziStav": "ZRANENY",
+    "vsudeDostupne": false
+  },
+  {
+    "id": "marie",
+    "jmeno": "MARIE",
+    "popis": "Palubní počítač ponorky Kosatka. Mluví z reproduktorů po celé lodi.",
+    "vychoziLokalita": null,
+    "stavy": ["AKTIVNI"],
+    "vychoziStav": "AKTIVNI",
+    "vsudeDostupne": true
+  }
+]
