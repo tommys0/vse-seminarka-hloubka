@@ -293,10 +293,10 @@ Příkazy
 **Vlastník:** Jiří Jež | Balíček: `postavy` | Kapitoly GDD: 5, 6.6, 6.7, konce z kap. 1 a 6.8
 
 Fáze 0
-- [ ] Vystavit `Kapitan`, `Marie`, `Dialog`, `QuestManager` jako prázdné kostry podle kontraktu (kap. 3).
+- [x] Vystavit `Kapitan`, `Marie`, `Dialog`, `QuestManager` jako prázdné kostry podle kontraktu (kap. 3).
 
 NPC a dialogy
-- [ ] `Npc` (společná třída): ID, jméno, popis, lokalita, stavy.
+- [x] `Npc` (společná třída): ID, jméno, popis, lokalita, stavy.
 - [ ] `Kapitan`: stavy `ZRANENY` → `OSETRENY` → `JDE_S_HRACEM`, kdykoli zpět z `JDE_S_HRACEM` na `OSETRENY` (volba „Počkejte tady“, zůstane v aktuální lokalitě). Když jde s hráčem, je vždy v lokalitě hráče. Ošetření řekne náhodně vygenerovaný kód (do textu se dosadí `{kod}`, viz kap. 3).
 - [ ] `npc.json`, `dialogy.json`: dialogy pro každý ze 3 stavů přesně podle tabulky v kap. 5 (úvodní replika, volby, odpověď, důsledek: spustit quest, změnit stav, odhalit informaci, ukončit dialog). Jednorázové volby (přijetí úkolu) se po splnění už nenabízejí a ostatní se přečíslují od 1.
 - [ ] `Dialog`: `zahaj`, `odpovez(int)`, neplatné číslo nebo text vrátí „Vyber jednu z nabízených možností (1–N).“ a dialog zůstane otevřený. Každý dialog má volbu, která ho ukončí.
@@ -315,7 +315,7 @@ Questy (kap. 6.7)
 - [ ] `UkolyPrikaz`: aktivní a splněné questy s odškrtnutými kroky.
 
 Konce hry
-- [ ] `konce.json` a třída `Konec`: „Oba přežili“, „Sám přežil“, „Došel kyslík“ včetně závěrečných textů. Výpis zbývajícího kyslíku.
+- [x] `konce.json` a třída `Konec`: „Oba přežili“, „Sám přežil“, „Došel kyslík“ včetně závěrečných textů. Výpis zbývajícího kyslíku.
 - [ ] Unit testy: stavový automat kapitána, přečíslování voleb, varování MARIE jen jednou, splnění questů ve všech variantách.
 
 ---
