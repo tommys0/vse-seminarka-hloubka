@@ -380,3 +380,13 @@ Při slučování PR #1 (`feature/b-model` do `main`) vznikl konflikt v souboru 
 - **Konfliktní soubor `pom.xml`** (řádky 19–26, značky `<<<<<<<`, `=======`, `>>>>>>>`):
   ![Konflikt v pom.xml](docs/konflikt-pom-xml.png)
 - **Řešení:** ponechána verze z `main` (Gson + JUnit 5 + surefire), značky odstraněny, `mvn clean test` prošel. Vyřešeno merge commitem `1d7b33a` („Merge branch 'main' ... into feature/b-model“), který je vidět v historii: `git log --graph --oneline` a `git show 1d7b33a`.
+
+---
+
+## 9. Hudba
+
+Hra umí přehrávat hudbu na pozadí (MP3, knihovna JLayer, třída `org.vse.hlubina.zvuk.Hudba`). Hraje dokola ve vlastním vlákně, dokud se hra neukončí.
+
+- Cesta k souboru je v `nastaveni.json` (`"hudba": "hudba/salutations.mp3"`).
+- Složka `hudba/` je v `.gitignore`, protože hudba je chráněná autorským právem a repozitář je veřejný. **Každý si MP3 dá do `hudba/` sám lokálně.**
+- Bez souboru (nebo bez zvukové karty) hra normálně běží potichu, nic nespadne.
