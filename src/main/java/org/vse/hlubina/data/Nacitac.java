@@ -3,6 +3,10 @@ package org.vse.hlubina.data;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 import org.vse.hlubina.model.HerniSvet;
+import org.vse.hlubina.model.Lokalita;
+import org.vse.hlubina.model.Podminka;
+import org.vse.hlubina.model.Predmet;
+import org.vse.hlubina.model.Pruchod;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -10,11 +14,16 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /** Načte všechna herní data z resources. */
 public class Nacitac {
     static final String SOUBOR_NASTAVENI = "nastaveni.json";
+    static final String SOUBOR_LOKALITY = "lokality.json";
+    static final String SOUBOR_PRUCHODY = "pruchody.json";
+    static final String SOUBOR_PREDMETY = "predmety.json";
 
     private static final Random NAHODA = new SecureRandom();
 
@@ -51,21 +60,87 @@ public class Nacitac {
     }
 
     Nastaveni nactiNastaveni(String soubor) {
-        Nastaveni n;
+        Nastaveni n = cti(soubor, Nastaveni.class);
+        Validator.overNastaveni(n, soubor);
+        return n;
+    }
+
+    // ---------- lokality, průchody, předměty ----------
+
+    private record LokalitaData(String id, String nazev, String popis, List<String> sousede, boolean cil) { }
+
+    private record PodminkaData(Podminka.Typ typ, String hodnota, String hlaska) { }
+
+    private record PruchodData(String odkud, String kam, List<PodminkaData> podminky) { }
+
+    private record PredmetData(String id, String nazev, String popis, boolean skryty, String odhaluje,
+                               String vychoziLokalita, String priznakPoProhlednuti, String nelzePolozitV,
+                               String hlaskaNelzePolozit) { }
+
+    public List<Lokalita> nactiLokality() {
+        return nactiLokality(SOUBOR_LOKALITY);
+    }
+
+    List<Lokalita> nactiLokality(String soubor) {
+        LokalitaData[] data = cti(soubor, LokalitaData[].class);
+        List<Lokalita> vysledek = new ArrayList<>();
+        for (LokalitaData d : data) {
+            vysledek.add(new Lokalita(d.id(), d.nazev(), d.popis(),
+                    d.sousede() == null ? List.of() : d.sousede(), d.cil()));
+        }
+        Validator.overLokality(vysledek, soubor);
+        return vysledek;
+    }
+
+    public List<Pruchod> nactiPruchody(List<Lokalita> lokality, List<Predmet> predmety) {
+        return nactiPruchody(SOUBOR_PRUCHODY, lokality, predmety);
+    }
+
+    List<Pruchod> nactiPruchody(String soubor, List<Lokalita> lokality, List<Predmet> predmety) {
+        PruchodData[] data = cti(soubor, PruchodData[].class);
+        List<Pruchod> vysledek = new ArrayList<>();
+        for (PruchodData d : data) {
+            List<Podminka> podminky = new ArrayList<>();
+            for (PodminkaData p : d.podminky() == null ? List.<PodminkaData>of() : d.podminky()) {
+                podminky.add(new Podminka(p.typ(), p.hodnota(), p.hlaska()));
+            }
+            vysledek.add(new Pruchod(d.odkud(), d.kam(), podminky));
+        }
+        Validator.overPruchody(vysledek, lokality, predmety, soubor);
+        return vysledek;
+    }
+
+    public List<Predmet> nactiPredmety(List<Lokalita> lokality) {
+        return nactiPredmety(SOUBOR_PREDMETY, lokality);
+    }
+
+    List<Predmet> nactiPredmety(String soubor, List<Lokalita> lokality) {
+        PredmetData[] data = cti(soubor, PredmetData[].class);
+        List<Predmet> vysledek = new ArrayList<>();
+        for (PredmetData d : data) {
+            vysledek.add(new Predmet(d.id(), d.nazev(), d.popis(), d.skryty(), d.odhaluje(), d.vychoziLokalita(),
+                    d.priznakPoProhlednuti(), d.nelzePolozitV(), d.hlaskaNelzePolozit()));
+        }
+        Validator.overPredmety(vysledek, lokality, soubor);
+        return vysledek;
+    }
+
+    /** Přečte JSON soubor z resources. Chybějící nebo rozbitý soubor = DataException s názvem souboru. */
+    private <T> T cti(String soubor, Class<T> typ) {
+        T vysledek;
         try (InputStream in = Nacitac.class.getResourceAsStream("/" + soubor)) {
             if (in == null) {
                 throw new DataException(soubor, "soubor nebyl nalezen v resources");
             }
             try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-                n = gson.fromJson(reader, Nastaveni.class);
+                vysledek = gson.fromJson(reader, typ);
             }
         } catch (IOException | JsonParseException e) {
             throw new DataException(soubor, "soubor nejde přečíst: " + e.getMessage());
         }
-        if (n == null) {
+        if (vysledek == null) {
             throw new DataException(soubor, "soubor je prázdný");
         }
-        Validator.overNastaveni(n, soubor);
-        return n;
+        return vysledek;
     }
 }
