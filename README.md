@@ -133,6 +133,11 @@ public class HerniSvet {
     void setSpravnyKod(String kod);
     String dosadKod(String text);                 // nahradí v textu {kod} aktuálním kódem (kapitán, zápisník)
 
+    // interakce pro příkaz pouzij (z interakce.json)
+    void setInterakce(Collection<Interakce> interakce);
+    List<Interakce> getInterakce();
+    Optional<Interakce> najdiInterakci(String idPredmetu, String idCile);   // předmět i cíl můžou být null
+
     // konec hry
     boolean isKonec();
     void ukonciHru(String idKonce);
