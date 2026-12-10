@@ -234,7 +234,7 @@ Načítání dat (kap. 7)
 - [x] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
 - [x] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
 - [ ] `Validator` (hotovo pro nastavení, lokality, předměty, průchody, objekty a interakce; zbývá NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
-- [ ] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
+- [x] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 
 Save a load (kap. 8)
 - [ ] `UlozenaHra` (DTO, hotové až na stav questů a varování MARIE, které doplní D): lokalita hráče, kyslík, vygenerovaný kód kapsle, inventář, umístění předmětů mimo výchozí místo, spotřebované předměty, odhalené skryté předměty, příznaky, stav a lokalita kapitána, stav questů a kroků, které varování MARIE už zazněla.

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "kajuta",
+    "nazev": "Kajuta",
+    "popis": "Testovací lokalita, která odkazuje na neexistujícího souseda.",
+    "sousede": ["predni", "neexistuje"],
+    "cil": false
+  },
+  {
+    "id": "predni",
+    "nazev": "Přední chodba",
+    "popis": "Testovací lokalita.",
+    "sousede": ["kajuta"],
+    "cil": false
+  }
+]

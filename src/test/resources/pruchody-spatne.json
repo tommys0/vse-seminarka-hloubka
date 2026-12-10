@@ -1,0 +1,9 @@
+[
+  {
+    "odkud": "kajuta",
+    "kam": "neexistuje",
+    "podminky": [
+      { "typ": "PRIZNAK", "hodnota": "dvere", "hlaska": "Zavřeno." }
+    ]
+  }
+]
