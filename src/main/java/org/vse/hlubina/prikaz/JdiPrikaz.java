@@ -3,11 +3,10 @@ package org.vse.hlubina.prikaz;
 
 import org.vse.hlubina.model.HerniSvet;
 import org.vse.hlubina.model.Lokalita;
-import org.vse.hlubina.model.Predmet;
+import org.vse.hlubina.model.VypisLokality;
 import org.vse.hlubina.postavy.Npc;
 
 import java.util.Collection;
-import java.util.List;
 
 public class JdiPrikaz implements Prikaz {
 
@@ -57,46 +56,6 @@ public class JdiPrikaz implements Prikaz {
             return "Tam se teď nemůžeš dostat.";
         }
 
-        Lokalita aktualni = svet.getAktualniLokalita();
-        StringBuilder zprava = new StringBuilder();
-
-        zprava.append(aktualni.getNazev().toUpperCase())
-                .append("\n")
-                .append(aktualni.getPopis())
-                .append("\n\n");
-
-        List<Predmet> predmety =
-                svet.predmetyVLokalite(aktualni.getId());
-
-        if (!predmety.isEmpty()) {
-            zprava.append("Vidíš zde: ");
-            zprava.append(String.join(", ",
-                    predmety.stream().map(Predmet::getNazev).toList()));
-            zprava.append(".\n");
-        }
-
-        for (Npc postava : npc) {
-            if (postava.jeVLokalite(aktualni.getId())) {
-                zprava.append("Postava: ")
-                        .append(postava.getJmeno())
-                        .append(".\n");
-            }
-        }
-
-        zprava.append("Východy: ");
-
-        zprava.append(String.join(", ",
-                aktualni.getSousede().stream()
-                        .map(id -> svet.getLokalita(id).getNazev())
-                        .toList()));
-
-        zprava.append("\nKyslík: ")
-                .append(svet.getKyslik());
-
-        if (svet.isKonec()) {
-            zprava.append("\nDošel ti kyslík. Hra končí.");
-        }
-
-        return zprava.toString();
+        return VypisLokality.popis(svet);
     }
 }

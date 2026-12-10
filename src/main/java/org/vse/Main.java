@@ -35,19 +35,14 @@ public class Main {
         System.out.println();
         System.out.println(VypisLokality.popis(svet));
 
-        Hra hra = new Hra();
+        Hra hra = new Hra(svet, nastaveni);
         Scanner vstup = new Scanner(System.in);
         while (!hra.jeKonec()) {
             System.out.print("> ");
             if (!vstup.hasNextLine()) {
                 break;
             }
-            String radek = vstup.nextLine();
-            // Dočasně: konec řeší Main, dokud Hra nemá vlastní příkaz konec (GDD kap. 9, s potvrzením).
-            if (radek.trim().equalsIgnoreCase("konec")) {
-                break;
-            }
-            System.out.println(hra.zpracujVstup(radek));
+            System.out.println(hra.zpracujVstup(vstup.nextLine()));
         }
         hudba.zastav();
     }

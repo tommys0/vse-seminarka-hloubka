@@ -34,8 +34,7 @@ public class ProhledniPrikaz implements Prikaz {
 
         // Bez parametrů popíše aktuální lokaci.
         if (parametry == null || parametry.length == 0) {
-            return aktualni.getNazev().toUpperCase()
-                    + "\n" + aktualni.getPopis();
+            return org.vse.hlubina.model.VypisLokality.popis(svet);
         }
 
         String hledany = normalizuj(String.join(" ", parametry));
@@ -60,7 +59,7 @@ public class ProhledniPrikaz implements Prikaz {
         if (predmet != null) {
             svet.prohledniPredmet(predmet.getId());
 
-            return predmet.getNazev() + "\n" + predmet.getPopis();
+            return predmet.getNazev() + "\n" + svet.dosadKod(predmet.getPopis());
         }
 
         // 3. Hledání objektu v aktuální lokaci.
