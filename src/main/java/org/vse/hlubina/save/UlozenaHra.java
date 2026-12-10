@@ -7,8 +7,9 @@ import java.util.Map;
  * Stav rozehrané hry (GDD kap. 8). Obsahuje jen to, co se během hraní změnilo, popisy, dialogy a propojení
  * lokalit se po načtení znovu vezmou z resources.
  * <p>
- * Zatím chybí stav questů a které varování MARIE už zazněla, doplní se, až budou hotové třídy
- * {@code QuestManager} a {@code Marie} (blok D).
+ * Stav questů se tu neukládá zvlášť: kroky se odškrtávají automaticky podle příznaků světa
+ * (např. {@code jistic_zapnuty}, {@code kod_znam}, {@code ukol_kapitan_prijat}, {@code kapitan_osetreny}),
+ * a ty jsou uložené v {@link #priznaky()}. Po načtení tedy stav questů vyplyne z příznaků sám.
  */
 public record UlozenaHra(
         String lokalitaHrace,
@@ -20,5 +21,6 @@ public record UlozenaHra(
         List<String> odhalene,
         List<String> priznaky,
         String kapitanStav,
-        String kapitanLokalita) {
+        String kapitanLokalita,
+        List<Integer> varovaniMarie) {   // limity kyslíku, při kterých už MARIE varovala (10, 5), může chybět
 }
