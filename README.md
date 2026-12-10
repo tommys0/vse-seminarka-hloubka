@@ -133,6 +133,11 @@ public class HerniSvet {
     void setSpravnyKod(String kod);
     String dosadKod(String text);                 // nahradí v textu {kod} aktuálním kódem (kapitán, zápisník)
 
+    // interakce pro příkaz pouzij (z interakce.json)
+    void setInterakce(Collection<Interakce> interakce);
+    List<Interakce> getInterakce();
+    Optional<Interakce> najdiInterakci(String idPredmetu, String idCile);   // předmět i cíl můžou být null
+
     // konec hry
     boolean isKonec();
     void ukonciHru(String idKonce);
@@ -225,10 +230,10 @@ Načítání dat (kap. 7)
 - [x] `lokality.json`: 9 lokalit (ID, název, popis, sousedé, příznak cíle; umístění předmětů a objektů je v `predmety.json` a `objekty.json`). Texty z GDD kap. 3.
 - [x] `pruchody.json`: 4 podmínky z tabulky v kap. 6.1 (typ podmínky: příznak světa / předmět v inventáři / kapitán nejde s hráčem, hláška při zablokování).
 - [x] `predmety.json`: 5 předmětů (skrytý, kdo ho odhalí, výchozí lokalita, příznak po prohlédnutí, např. zápisník nastaví `videl_zapisnik`).
-- [ ] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
-- [ ] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
-- [ ] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
-- [ ] `Validator` (hotovo pro nastavení, lokality, předměty a průchody; zbývá objekty, interakce, NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
+- [x] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
+- [x] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
+- [x] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
+- [ ] `Validator` (hotovo pro nastavení, lokality, předměty, průchody, objekty a interakce; zbývá NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
 - [ ] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 
 Save a load (kap. 8)
@@ -375,3 +380,13 @@ Při slučování PR #1 (`feature/b-model` do `main`) vznikl konflikt v souboru 
 - **Konfliktní soubor `pom.xml`** (řádky 19–26, značky `<<<<<<<`, `=======`, `>>>>>>>`):
   ![Konflikt v pom.xml](docs/konflikt-pom-xml.png)
 - **Řešení:** ponechána verze z `main` (Gson + JUnit 5 + surefire), značky odstraněny, `mvn clean test` prošel. Vyřešeno merge commitem `1d7b33a` („Merge branch 'main' ... into feature/b-model“), který je vidět v historii: `git log --graph --oneline` a `git show 1d7b33a`.
+
+---
+
+## 9. Hudba
+
+Hra umí přehrávat hudbu na pozadí (MP3, knihovna JLayer, třída `org.vse.hlubina.zvuk.Hudba`). Hraje dokola ve vlastním vlákně, dokud se hra neukončí.
+
+- Cesta k souboru je v `nastaveni.json` (`"hudba": "hudba/salutations.mp3"`).
+- Složka `hudba/` je v `.gitignore`, protože hudba je chráněná autorským právem a repozitář je veřejný. **Každý si MP3 dá do `hudba/` sám lokálně.**
+- Bez souboru (nebo bez zvukové karty) hra normálně běží potichu, nic nespadne.

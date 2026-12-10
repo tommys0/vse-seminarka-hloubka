@@ -1,0 +1,37 @@
+[
+  {
+    "id": "dvere",
+    "nazev": "zaseklé dveře",
+    "popis": "Dveře do přední chodby se po nárazu zasekly. Rukama je neotevřeš.",
+    "idLokality": "kajuta",
+    "priznakPoProhlednuti": null
+  },
+  {
+    "id": "palanda",
+    "nazev": "palanda",
+    "popis": "Pod palandou leží páčidlo.",
+    "idLokality": "kajuta",
+    "priznakPoProhlednuti": null
+  },
+  {
+    "id": "plaketa",
+    "nazev": "mosazná plaketa",
+    "popis": "Na plaketě je nápis: „Kosatka – spuštěna na vodu 1987“.",
+    "idLokality": "torpedova",
+    "priznakPoProhlednuti": "videl_plaketu"
+  },
+  {
+    "id": "skrinka",
+    "nazev": "nouzová skříňka",
+    "popis": "V nouzové skříňce je kyslíková svíčka.",
+    "idLokality": "kuchyne",
+    "priznakPoProhlednuti": null
+  },
+  {
+    "id": "jistic",
+    "nazev": "hlavní jistič",
+    "popis": "Hlavní jistič záložní baterie. Po zapnutí pustí proud do dveří kapsle.",
+    "idLokality": "strojovna",
+    "priznakPoProhlednuti": null
+  }
+]

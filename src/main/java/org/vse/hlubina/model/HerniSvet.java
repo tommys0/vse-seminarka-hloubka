@@ -37,6 +37,8 @@ public class HerniSvet {
     private int kyslik;
     private String idKonce;
     private Kapitan kapitan;
+    private String spravnyKod;
+    private final List<Interakce> interakce = new ArrayList<>();
 
     public HerniSvet(Collection<Lokalita> lokality, Collection<Predmet> predmety, Collection<Objekt> objekty,
                      Collection<Pruchod> pruchody, String startovniLokalita, int kyslik, int kapacitaInventare,
@@ -263,6 +265,41 @@ public class HerniSvet {
 
     public boolean kapitanJdeSHracem() {
         return kapitan != null && kapitan.jdeSHracem();
+    }
+
+    // ---------- kód kapsle ----------
+
+    /** Kód kapsle (6 číslic), náhodně vygenerovaný při startu nové hry. */
+    public String getSpravnyKod() {
+        return spravnyKod;
+    }
+
+    public void setSpravnyKod(String spravnyKod) {
+        this.spravnyKod = spravnyKod;
+    }
+
+    /** Nahradí v textu {kod} aktuálním kódem (kapitán, zápisník). Bez nastaveného kódu text nemění. */
+    public String dosadKod(String text) {
+        if (text == null || spravnyKod == null) {
+            return text;
+        }
+        return text.replace("{kod}", spravnyKod);
+    }
+
+    // ---------- interakce (pouzij) ----------
+
+    public void setInterakce(Collection<Interakce> interakce) {
+        this.interakce.clear();
+        this.interakce.addAll(interakce);
+    }
+
+    public List<Interakce> getInterakce() {
+        return Collections.unmodifiableList(interakce);
+    }
+
+    /** Najde platnou kombinaci pro pouzij (předmět i cíl můžou být null). */
+    public Optional<Interakce> najdiInterakci(String idPredmetu, String idCile) {
+        return interakce.stream().filter(i -> i.odpovida(idPredmetu, idCile)).findFirst();
     }
 
     // ---------- pro save (A) ----------
