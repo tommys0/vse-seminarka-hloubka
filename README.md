@@ -232,7 +232,7 @@ Načítání dat (kap. 7)
 - [x] `predmety.json`: 5 předmětů (skrytý, kdo ho odhalí, výchozí lokalita, příznak po prohlédnutí, např. zápisník nastaví `videl_zapisnik`).
 - [x] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
 - [x] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
-- [ ] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
+- [x] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
 - [ ] `Validator` (hotovo pro nastavení, lokality, předměty, průchody, objekty a interakce; zbývá NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
 - [ ] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 

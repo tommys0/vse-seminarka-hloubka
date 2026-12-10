@@ -9,6 +9,8 @@ import org.vse.hlubina.model.Objekt;
 import org.vse.hlubina.model.Podminka;
 import org.vse.hlubina.model.Predmet;
 import org.vse.hlubina.model.Pruchod;
+import org.vse.hlubina.postavy.Kapitan;
+import org.vse.hlubina.postavy.Npc;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -18,12 +20,14 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
 /** Načte všechna herní data z resources. */
 public class Nacitac {
     static final String SOUBOR_NASTAVENI = "nastaveni.json";
+    static final String ID_KAPITANA = "kapitan";
     static final String SOUBOR_LOKALITY = "lokality.json";
     static final String SOUBOR_PRUCHODY = "pruchody.json";
     static final String SOUBOR_PREDMETY = "predmety.json";
@@ -37,7 +41,27 @@ public class Nacitac {
 
     /** Sestaví celý svět ze všech datových souborů. Při chybě dat vyhodí výjimku s názvem souboru a záznamu. */
     public HerniSvet nactiSvet() {
-        throw new UnsupportedOperationException("TODO (A): nactiSvet");
+        Nastaveni n = getNastaveni();
+        List<Lokalita> lokality = nactiLokality();
+        List<Predmet> predmety = nactiPredmety(lokality);
+        List<Objekt> objekty = nactiObjekty(lokality, predmety);
+        List<Pruchod> pruchody = nactiPruchody(lokality, predmety);
+        Map<String, Npc> npc = Npc.nactiNpc();
+        List<Interakce> interakce = nactiInterakce(lokality, predmety, objekty, npc.keySet());
+
+        Validator.overStartovniLokalitu(n, lokality, SOUBOR_NASTAVENI);
+        Validator.overNpc(npc.values(), lokality, "npc.json");
+
+        HerniSvet svet = new HerniSvet(lokality, predmety, objekty, pruchody, n.startovniLokalita(),
+                n.pocatecniKyslik(), n.kapacitaInventare(), n.cenaPresunu(), n.cenaPresunuSKapitanem());
+        svet.setInterakce(interakce);
+        svet.setSpravnyKod(vygenerujKod(n.delkaKodu()));
+        if (npc.get(ID_KAPITANA) instanceof Kapitan kapitan) {
+            svet.setKapitan(kapitan);
+        } else {
+            throw new DataException("npc.json", ID_KAPITANA, "chybí kapitán");
+        }
+        return svet;
     }
 
     /** Náhodný číselný kód dané délky (úvodní nuly jsou povolené, proto String). */
