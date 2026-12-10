@@ -21,7 +21,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
-/** Ukládání a načítání rozehrané hry do JSON souborů ve složce {@code saves/} (GDD kap. 8). */
+/**
+ * Ukládání a načítání rozehrané hry do JSON souborů ve složce {@code saves/} (GDD kap. 8).
+ * <p>
+ * Pravidla pro příkazy {@code uloz} a {@code nahraj}:
+ * <ul>
+ *   <li>Ukládání ani načítání nestojí kyslík, {@code SaveManager} kyslík při ukládání nijak nemění.</li>
+ *   <li>Nefungují během dialogu. To nehlídá tato třída, ale herní smyčka a příkazy (blok C):
+ *       když je dialog aktivní, příkaz se vůbec nezavolá, hráč dostane hlášku o dialogu.</li>
+ *   <li>Rozehraný dialog se neukládá, hra se ukládá jen mimo dialog.</li>
+ *   <li>Při chybě (neexistující nebo poškozený save) běžící hra pokračuje beze změny.</li>
+ * </ul>
+ */
 public class SaveManager {
     static final String PRIPONA = ".json";
 

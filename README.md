@@ -241,7 +241,8 @@ Save a load (kap. 8)
 - [x] `SaveManager.uloz(název)`: uloží jen změny oproti výchozím datům, přepíše stejný název, bez názvu vrátí „Zadej název uložené hry.“
 - [x] `SaveManager.nahraj(název)`: stav ze save se aplikuje na čerstvě načtená data. Po načtení vypíše potvrzení, popis lokality a kyslík. Bez názvu vypíše seznam uložených her.
 - [x] Chyby: neexistující save „Uloženou hru s tímto názvem nemám.“, poškozený „Uloženou hru se nepodařilo načíst.“ (běžící hra pokračuje beze změny).
-- [ ] Ukládání nestojí kyslík a nefunguje během dialogu (kontroluje C, ale A to musí zdokumentovat).
+- [x] Ukládání nestojí kyslík a nefunguje během dialogu (kontroluje C, ale A to musí zdokumentovat).
+  - Zdokumentováno v Javadocu třídy `SaveManager`. `uloz` ani `nahraj` kyslík nemění. Blok C musí oba příkazy při aktivním dialogu nepustit dál (hráč dostane hlášku „Teď mluvíš s kapitánem. Vyber jednu z možností (1–N).“) a `Hra` musí mít `SaveManager`.
 - [x] Test z příkladu v GDD: páčidlo zůstane v přední chodbě, přístroj už není v torpédové, jistič zapnutý, kyslík 12.
 
 ### Člen B: Model světa a herní pravidla
