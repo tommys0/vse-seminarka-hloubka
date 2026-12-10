@@ -1,0 +1,31 @@
+[
+  {
+    "odkud": "kajuta",
+    "kam": "predni",
+    "podminky": [
+      { "typ": "PRIZNAK", "hodnota": "dvere_kajuty_otevrene", "hlaska": "Dveře jsou po nárazu zaseklé. Rukama je neotevřeš." }
+    ]
+  },
+  {
+    "odkud": "predni",
+    "kam": "kajuta",
+    "podminky": [
+      { "typ": "PRIZNAK", "hodnota": "dvere_kajuty_otevrene", "hlaska": "Dveře jsou po nárazu zaseklé. Rukama je neotevřeš." }
+    ]
+  },
+  {
+    "odkud": "zadni",
+    "kam": "strojovna",
+    "podminky": [
+      { "typ": "PREDMET", "hodnota": "pristroj", "hlaska": "Strojovna je pod vodou. Bez dýchacího přístroje bys tam nemohl dýchat." },
+      { "typ": "KAPITAN_NEJDE", "hodnota": null, "hlaska": "Se zraněným kapitánem pod vodu nemůžeš. Nech ho počkat v chodbě." }
+    ]
+  },
+  {
+    "odkud": "zadni",
+    "kam": "kapsle",
+    "podminky": [
+      { "typ": "PRIZNAK", "hodnota": "jistic_zapnuty", "hlaska": "Přetlakové dveře kapsle se bez proudu neotevřou." }
+    ]
+  }
+]

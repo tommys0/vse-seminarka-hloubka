@@ -1,0 +1,65 @@
+[
+  {
+    "id": "kajuta",
+    "nazev": "Kajuta",
+    "popis": "Probudí tě řev alarmu. Kajuta je nakloněná, svítí jen rudá nouzová světla.\nJe tu palanda a stolek. Dveře do chodby jsou po nárazu zaseklé.",
+    "sousede": ["predni"],
+    "cil": false
+  },
+  {
+    "id": "predni",
+    "nazev": "Přední chodba",
+    "popis": "Úzká chodba plná kouře. Z potrubí syčí pára. Je to hlavní rozcestí lodi.",
+    "sousede": ["kajuta", "ridici", "torpedova", "kuchyne", "zadni"],
+    "cil": false
+  },
+  {
+    "id": "ridici",
+    "nazev": "Řídicí místnost",
+    "popis": "Velitelské stanoviště. Monitory jsou rozbité, na podlaze se třpytí střepy.",
+    "sousede": ["predni"],
+    "cil": false
+  },
+  {
+    "id": "torpedova",
+    "nazev": "Torpédová komora",
+    "popis": "Prázdné torpédové trubice a skříň s potápěčskou výstrojí. Na stěně visí mosazná plaketa.",
+    "sousede": ["predni"],
+    "cil": false
+  },
+  {
+    "id": "kuchyne",
+    "nazev": "Kuchyně",
+    "popis": "Po podlaze se válí převržené nádobí. Na stěně je nouzová skříňka.",
+    "sousede": ["predni"],
+    "cil": false
+  },
+  {
+    "id": "zadni",
+    "nazev": "Zadní chodba",
+    "popis": "Druhé rozcestí lodi. Na podlaze stojí voda po kotníky. Dveře ke kapsli jsou bez proudu zavřené.",
+    "sousede": ["predni", "osetrovna", "strojovna", "kapsle"],
+    "cil": false
+  },
+  {
+    "id": "osetrovna",
+    "nazev": "Ošetřovna",
+    "popis": "Lůžko a rozbitá skříň s léky.",
+    "sousede": ["zadni"],
+    "cil": false
+  },
+  {
+    "id": "strojovna",
+    "nazev": "Strojovna",
+    "popis": "Zaplavená místnost, voda po hrudník. Na stěně je hlavní jistič záložní baterie.",
+    "sousede": ["zadni"],
+    "cil": false
+  },
+  {
+    "id": "kapsle",
+    "nazev": "Záchranná kapsle",
+    "popis": "Dvě sedadla a panel s číselníkem. Bliká nápis ZADEJTE KÓD.",
+    "sousede": ["zadni"],
+    "cil": true
+  }
+]

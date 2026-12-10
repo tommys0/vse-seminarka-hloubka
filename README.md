@@ -216,19 +216,19 @@ Každý blok je samostatný a dá se dělat paralelně. Do fáze integrace se bl
 **Vlastník:** Tomáš Dvořáček | Balíčky: `data`, `save` | Kapitoly GDD: 7, 8
 
 Fáze 0
-- [ ] Přidat do `pom.xml` Gson a JUnit 5, upravit verzi Javy, pokud je potřeba (aby šlo `mvn test`).
-- [ ] Vytvořit prázdné třídy z kontraktu (kapitola 3) v balíčcích, aby ostatní měli co importovat. Pushnout hned do `main`.
+- [x] Přidat do `pom.xml` Gson a JUnit 5, upravit verzi Javy, pokud je potřeba (aby šlo `mvn test`).
+- [x] Vytvořit prázdné třídy z kontraktu (kapitola 3) v balíčcích, aby ostatní měli co importovat. Pushnout hned do `main`.
 
 Načítání dat (kap. 7)
-- [ ] `Nastaveni`: počáteční kyslík 20, cena přesunu 1 a 2, trest za špatný kód 2, bonus svíčky 10, kapacita inventáře 4, délka kódu 6 (kód se při startu hry náhodně vygeneruje, v datech není), startovní lokalita `kajuta`, úvodní text.
-- [ ] `nastaveni.json`
-- [ ] `lokality.json`: 9 lokalit (ID, název, popis, sousedé, výchozí předměty a objekty, příznak cíle). Texty z GDD kap. 3.
-- [ ] `pruchody.json`: 4 podmínky z tabulky v kap. 6.1 (typ podmínky: příznak světa / předmět v inventáři / kapitán nejde s hráčem, hláška při zablokování).
-- [ ] `predmety.json`: 5 předmětů (skrytý, kdo ho odhalí, výchozí lokalita, příznak po prohlédnutí, např. zápisník nastaví `videl_zapisnik`).
+- [x] `Nastaveni`: počáteční kyslík 20, cena přesunu 1 a 2, trest za špatný kód 2, bonus svíčky 10, kapacita inventáře 4, délka kódu 6 (kód se při startu hry náhodně vygeneruje, v datech není), startovní lokalita `kajuta`, úvodní text.
+- [x] `nastaveni.json`
+- [x] `lokality.json`: 9 lokalit (ID, název, popis, sousedé, příznak cíle; umístění předmětů a objektů je v `predmety.json` a `objekty.json`). Texty z GDD kap. 3.
+- [x] `pruchody.json`: 4 podmínky z tabulky v kap. 6.1 (typ podmínky: příznak světa / předmět v inventáři / kapitán nejde s hráčem, hláška při zablokování).
+- [x] `predmety.json`: 5 předmětů (skrytý, kdo ho odhalí, výchozí lokalita, příznak po prohlédnutí, např. zápisník nastaví `videl_zapisnik`).
 - [ ] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
 - [ ] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
 - [ ] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
-- [ ] `Validator`: když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
+- [ ] `Validator` (hotovo pro nastavení, lokality, předměty a průchody; zbývá objekty, interakce, NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
 - [ ] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 
 Save a load (kap. 8)

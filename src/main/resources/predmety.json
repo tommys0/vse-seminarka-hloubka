@@ -1,0 +1,57 @@
+[
+  {
+    "id": "pacidlo",
+    "nazev": "páčidlo",
+    "popis": "Těžké ocelové páčidlo. Mohlo by se hodit na zaseklé dveře.",
+    "skryty": true,
+    "odhaluje": "palanda",
+    "vychoziLokalita": "kajuta",
+    "priznakPoProhlednuti": null,
+    "nelzePolozitV": null,
+    "hlaskaNelzePolozit": null
+  },
+  {
+    "id": "zapisnik",
+    "nazev": "zápisník důstojníka",
+    "popis": "Pomačkaný zápisník. Na poslední straně je poznámka: „Kód kapsle: {kod}.“",
+    "skryty": false,
+    "odhaluje": null,
+    "vychoziLokalita": "kajuta",
+    "priznakPoProhlednuti": "videl_zapisnik",
+    "nelzePolozitV": null,
+    "hlaskaNelzePolozit": null
+  },
+  {
+    "id": "lekarnicka",
+    "nazev": "lékárnička",
+    "popis": "Plná lékárnička s obvazy a dlahou. Hodila by se na zraněného kapitána.",
+    "skryty": false,
+    "odhaluje": null,
+    "vychoziLokalita": "osetrovna",
+    "priznakPoProhlednuti": null,
+    "nelzePolozitV": null,
+    "hlaskaNelzePolozit": null
+  },
+  {
+    "id": "pristroj",
+    "nazev": "dýchací přístroj",
+    "popis": "Potápěčský dýchací přístroj s plnou lahví. Umožní ti dýchat pod vodou.",
+    "skryty": false,
+    "odhaluje": null,
+    "vychoziLokalita": "torpedova",
+    "priznakPoProhlednuti": null,
+    "nelzePolozitV": "strojovna",
+    "hlaskaNelzePolozit": "Pod vodou si dýchací přístroj sundat nemůžeš."
+  },
+  {
+    "id": "svicka",
+    "nazev": "kyslíková svíčka",
+    "popis": "Nouzová kyslíková svíčka. Po použití ti přidá trochu vzduchu.",
+    "skryty": true,
+    "odhaluje": "skrinka",
+    "vychoziLokalita": "kuchyne",
+    "priznakPoProhlednuti": null,
+    "nelzePolozitV": null,
+    "hlaskaNelzePolozit": null
+  }
+]
