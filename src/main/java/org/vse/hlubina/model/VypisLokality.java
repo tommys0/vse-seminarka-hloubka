@@ -19,6 +19,15 @@ public final class VypisLokality {
             sb.append(String.join(", ", predmety.stream().map(p -> p.getNazev() + " (" + p.getId() + ")").toList()));
             sb.append('\n');
         }
+        List<Objekt> objekty = svet.objektyVLokalite(lokalita.getId());
+        if (!objekty.isEmpty()) {
+            sb.append("Můžeš prozkoumat: ");
+            sb.append(String.join(", ", objekty.stream().map(o -> o.getNazev() + " (" + o.getId() + ")").toList()));
+            sb.append('\n');
+        }
+        if (svet.getKapitan() != null && svet.getKapitan().jeVLokalite(lokalita.getId())) {
+            sb.append("Je tu: kapitán Novotný\n");
+        }
         sb.append("Východy: ").append(String.join(", ", lokalita.getSousede())).append('\n');
         sb.append("Kyslík: ").append(svet.getKyslik());
         return sb.toString();
