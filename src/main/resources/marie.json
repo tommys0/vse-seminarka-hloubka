@@ -1,0 +1,52 @@
+{
+  "uvodniHlaska": "MARIE: Trup poškozen. Podpora života selhává. Doporučuji okamžitou evakuaci.",
+  "vychoziNapoveda": "MARIE: Vše potřebné už víš. Dostaň se do záchranné kapsle.",
+  "napovedy": [
+    {
+      "id": "dvere_kajuty",
+      "splnenoPriznaky": ["dvere_kajuty_otevrene"],
+      "splnenoPredmety": [],
+      "text": "MARIE: Dveře kajuty jsou zaseklé. Zkus prohledat kajutu, někde tu bude nástroj na vypáčení."
+    },
+    {
+      "id": "zjistit_kapsli",
+      "splnenoPriznaky": ["mluvil_s_kapitanem", "zkusil_dvere_kapsle", "jistic_zapnuty"],
+      "splnenoPredmety": ["pristroj"],
+      "text": "MARIE: Pro únik potřebuješ zprovoznit záchrannou kapsli. Zjisti, co k tomu chybí, třeba u kapitána v řídicí místnosti."
+    },
+    {
+      "id": "dychaci_pristroj",
+      "splnenoPriznaky": ["jistic_zapnuty"],
+      "splnenoPredmety": ["pristroj"],
+      "text": "MARIE: Strojovna je pod vodou. Bez dýchacího přístroje se tam nedostaneš, zkus torpédovou komoru."
+    },
+    {
+      "id": "jistic",
+      "splnenoPriznaky": ["jistic_zapnuty"],
+      "splnenoPredmety": [],
+      "text": "MARIE: Záchranná kapsle nemá proud. Musíš zapnout hlavní jistič ve strojovně."
+    },
+    {
+      "id": "kod",
+      "splnenoPriznaky": ["kod_znam", "videl_zapisnik"],
+      "splnenoPredmety": [],
+      "text": "MARIE: Ke spuštění kapsle potřebuješ kód. Zná ho kapitán, případně se podívej do zápisníku důstojníka."
+    },
+    {
+      "id": "jit_do_kapsle",
+      "splnenoPriznaky": [],
+      "splnenoPredmety": [],
+      "text": "MARIE: Kapsle má proud a kód už znáš. Běž do záchranné kapsle a zadej kód."
+    }
+  ],
+  "varovani": [
+    {
+      "limitKysliku": 10,
+      "text": "MARIE: Varování. Kyslík klesl na polovinu. Doporučuji neotálet."
+    },
+    {
+      "limitKysliku": 5,
+      "text": "MARIE: Varování. Kyslík je kriticky nízký."
+    }
+  ]
+}

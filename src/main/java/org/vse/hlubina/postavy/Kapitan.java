@@ -78,4 +78,8 @@ public class Kapitan extends Npc {
             case JDE_S_HRACEM -> "jde s tebou";
         };
     }
+
+    public String textPoOsetreni(String kod) {
+        return "Obvázal jsi kapitánovi nohu.\nKapitán: „Díky. Kód ke kapsli je " + kod + ".“";
+    }
 }

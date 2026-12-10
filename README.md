@@ -302,16 +302,16 @@ Fáze 0
 
 NPC a dialogy
 - [x] `Npc` (společná třída): ID, jméno, popis, lokalita, stavy.
-- [ ] `Kapitan`: stavy `ZRANENY` → `OSETRENY` → `JDE_S_HRACEM`, kdykoli zpět z `JDE_S_HRACEM` na `OSETRENY` (volba „Počkejte tady“, zůstane v aktuální lokalitě). Když jde s hráčem, je vždy v lokalitě hráče. Ošetření řekne náhodně vygenerovaný kód (do textu se dosadí `{kod}`, viz kap. 3).
-- [ ] `npc.json`, `dialogy.json`: dialogy pro každý ze 3 stavů přesně podle tabulky v kap. 5 (úvodní replika, volby, odpověď, důsledek: spustit quest, změnit stav, odhalit informaci, ukončit dialog). Jednorázové volby (přijetí úkolu) se po splnění už nenabízejí a ostatní se přečíslují od 1.
-- [ ] `Dialog`: `zahaj`, `odpovez(int)`, neplatné číslo nebo text vrátí „Vyber jednu z nabízených možností (1–N).“ a dialog zůstane otevřený. Každý dialog má volbu, která ho ukončí.
-- [ ] `MluvPrikaz` (předá C): „Nikdo takový tu není.“, `mluv marie` vždy funguje.
+- [x] `Kapitan`: stavy `ZRANENY` → `OSETRENY` → `JDE_S_HRACEM`, kdykoli zpět z `JDE_S_HRACEM` na `OSETRENY` (volba „Počkejte tady“, zůstane v aktuální lokalitě). Když jde s hráčem, je vždy v lokalitě hráče. Ošetření řekne náhodně vygenerovaný kód (do textu se dosadí `{kod}`, viz kap. 3).
+- [x] `npc.json`, `dialogy.json`: dialogy pro každý ze 3 stavů přesně podle tabulky v kap. 5 (úvodní replika, volby, odpověď, důsledek: spustit quest, změnit stav, odhalit informaci, ukončit dialog). Jednorázové volby (přijetí úkolu) se po splnění už nenabízejí a ostatní se přečíslují od 1.
+- [x] `Dialog`: `zahaj`, `odpovez(int)`, neplatné číslo nebo text vrátí „Vyber jednu z nabízených možností (1–N).“ a dialog zůstane otevřený. Každý dialog má volbu, která ho ukončí.
+- [x] `MluvPrikaz` (předá C): „Nikdo takový tu není.“, `mluv marie` vždy funguje.
 
 MARIE
-- [ ] `marie.json`: seřazený seznam (podmínka kroku ještě nesplněn + text nápovědy): dveře kajuty → co potřebuje kapsle (přeskočí se, když hráč mluvil s kapitánem, zkusil dveře kapsle, nebo už má přístroj/jistič) → dýchací přístroj → jistič → kód → jít do kapsle.
-- [ ] `Marie.nahoda()`: nápověda k prvnímu nesplněnému kroku.
-- [ ] `Marie.zkontrolujVarovani(kyslik)`: poprvé při ≤ 10 a poprvé při ≤ 5, každé jen jednou (stav se ukládá do save, A).
-- [ ] Úvodní hláška MARIE na startu hry.
+- [x] `marie.json`: seřazený seznam (podmínka kroku ještě nesplněn + text nápovědy): dveře kajuty → co potřebuje kapsle (přeskočí se, když hráč mluvil s kapitánem, zkusil dveře kapsle, nebo už má přístroj/jistič) → dýchací přístroj → jistič → kód → jít do kapsle.
+- [x] `Marie.nahoda()`: nápověda k prvnímu nesplněnému kroku.
+- [x] `Marie.zkontrolujVarovani(kyslik)`: poprvé při ≤ 10 a poprvé při ≤ 5, každé jen jednou (stav se ukládá do save, A).
+- [x] Úvodní hláška MARIE na startu hry.
 
 Questy (kap. 6.7)
 - [ ] `questy.json` a `QuestManager`: hlavní quest „Uniknout z Kosatky“ (3 kroky: proud ke kapsli, zjistit kód, spustit kapsli), vedlejší „Pomoc kapitánovi“ (začne volbou 2, splní se lékárničkou).

@@ -1,0 +1,98 @@
+[
+  {
+    "npcId": "kapitan",
+    "stav": "ZRANENY",
+    "uvodniReplika": "Kapitán: „Petr… díky bohu. Mám zlomenou nohu, sám se nehnu.“",
+    "priznakPriZahajeni": "mluvil_s_kapitanem",
+    "volby": [
+      {
+        "text": "Jak se odsud dostanu?",
+        "odpoved": "Kapitán: „Kapsle je vzadu, ale bez proudu se neotevře. Musíš ve strojovně zapnout hlavní jistič a pak zadat kód.“",
+        "skryjPriPriznaku": null,
+        "nastavPriznak": null,
+        "novyStavKapitana": null,
+        "ukonciDialog": false
+      },
+      {
+        "text": "Jaký je kód ke kapsli?",
+        "odpoved": "Kapitán: „Kód ti řeknu, ale krvácím. Na ošetřovně je lékárnička.“\nNový úkol: Pomoc kapitánovi",
+        "skryjPriPriznaku": "ukol_kapitan_prijat",
+        "nastavPriznak": "ukol_kapitan_prijat",
+        "novyStavKapitana": null,
+        "ukonciDialog": false
+      },
+      {
+        "text": "Musím jít.",
+        "odpoved": "Kapitán: „Hni sebou.“",
+        "skryjPriPriznaku": null,
+        "nastavPriznak": null,
+        "novyStavKapitana": null,
+        "ukonciDialog": true
+      }
+    ]
+  },
+  {
+    "npcId": "kapitan",
+    "stav": "OSETRENY",
+    "uvodniReplika": "Kapitán: „Co dál?“",
+    "priznakPriZahajeni": "mluvil_s_kapitanem",
+    "volby": [
+      {
+        "text": "Pojďte se mnou.",
+        "odpoved": "Kapitán se o tebe opřel. S ním budeš spotřebovávat dvojnásob kyslíku.",
+        "skryjPriPriznaku": null,
+        "nastavPriznak": null,
+        "novyStavKapitana": "JDE_S_HRACEM",
+        "ukonciDialog": true
+      },
+      {
+        "text": "Zopakujte kód.",
+        "odpoved": "Kapitán: „Kód ke kapsli je {kod}.“",
+        "skryjPriPriznaku": null,
+        "nastavPriznak": "kod_znam",
+        "novyStavKapitana": null,
+        "ukonciDialog": false
+      },
+      {
+        "text": "Zůstaňte tady.",
+        "odpoved": "Kapitán: „Dobře, počkám tu. Dávej pozor.“",
+        "skryjPriPriznaku": null,
+        "nastavPriznak": null,
+        "novyStavKapitana": null,
+        "ukonciDialog": true
+      }
+    ]
+  },
+  {
+    "npcId": "kapitan",
+    "stav": "JDE_S_HRACEM",
+    "uvodniReplika": "Kapitán: „Co potřebuješ?“",
+    "priznakPriZahajeni": "mluvil_s_kapitanem",
+    "volby": [
+      {
+        "text": "Počkejte tady.",
+        "odpoved": "Kapitán se opřel o stěnu a zůstane tady čekat.",
+        "skryjPriPriznaku": null,
+        "nastavPriznak": null,
+        "novyStavKapitana": "OSETRENY",
+        "ukonciDialog": true
+      },
+      {
+        "text": "Zopakujte kód.",
+        "odpoved": "Kapitán: „Kód ke kapsli je {kod}.“",
+        "skryjPriznaku": null,
+        "nastavPriznak": "kod_znam",
+        "novyStavKapitana": null,
+        "ukonciDialog": false
+      },
+      {
+        "text": "Pojďme dál.",
+        "odpoved": "Kapitán přikývl. „Tak jdeme.“",
+        "skryjPriznaku": null,
+        "nastavPriznak": null,
+        "novyStavKapitana": null,
+        "ukonciDialog": true
+      }
+    ]
+  }
+]
