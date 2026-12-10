@@ -7,5 +7,6 @@
   "kapacitaInventare": 4,
   "delkaKodu": 6,
   "startovniLokalita": "kajuta",
-  "uvodniText": "HLUBINA: ÚTĚK Z PONORKY\nJsi Petr Horák, lodní technik výzkumné ponorky Kosatka. Ponorka narazila na útes a leží na dně. Zprovozni záchrannou kapsli a unikni na hladinu dřív, než ti dojde kyslík.\n\nMARIE: Jsem MARIE, palubní počítač ponorky Kosatka a tvoje pomocnice. Kdykoliv se mě zeptej příkazem „mluv marie“, poradím ti, co dál. Seznam všech příkazů vypíše „napoveda“.\nMARIE: Trup poškozen. Podpora života selhává. Doporučuji okamžitou evakuaci."
+  "uvodniText": "HLUBINA: ÚTĚK Z PONORKY\nJsi Petr Horák, lodní technik výzkumné ponorky Kosatka. Ponorka narazila na útes a leží na dně. Zprovozni záchrannou kapsli a unikni na hladinu dřív, než ti dojde kyslík.\n\nMARIE: Jsem MARIE, palubní počítač ponorky Kosatka a tvoje pomocnice. Kdykoliv se mě zeptej příkazem „mluv marie“, poradím ti, co dál. Seznam všech příkazů vypíše „napoveda“.\nMARIE: Trup poškozen. Podpora života selhává. Doporučuji okamžitou evakuaci.",
+  "hudba": "hudba/salutations.mp3"
 }

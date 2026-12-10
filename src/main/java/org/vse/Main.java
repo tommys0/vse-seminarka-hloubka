@@ -6,6 +6,10 @@ import org.vse.hlubina.data.Nastaveni;
 import org.vse.hlubina.model.HerniSvet;
 import org.vse.hlubina.model.Lokalita;
 import org.vse.hlubina.model.Predmet;
+import org.vse.hlubina.zvuk.Hudba;
+
+import java.nio.file.Path;
+import java.util.Scanner;
 
 import java.util.List;
 
@@ -25,9 +29,21 @@ public class Main {
             return;
         }
 
+        Hudba hudba = new Hudba(nastaveni.hudba() == null ? null : Path.of(nastaveni.hudba()));
+        hudba.spust();   // bez souboru s hudbou hra prostě hraje potichu
+
         System.out.println(nastaveni.uvodniText());
         System.out.println();
         System.out.println(popisLokality(svet));
+
+        // Dočasně, než bude hotová herní smyčka (Hra): drží program naživu, aby hrála hudba.
+        System.out.println();
+        System.out.println("(Herní smyčka zatím chybí. Napiš konec pro ukončení.)");
+        Scanner vstup = new Scanner(System.in);
+        while (vstup.hasNextLine() && !vstup.nextLine().trim().equalsIgnoreCase("konec")) {
+            System.out.println("Zatím umím jen úvod. Napiš konec pro ukončení.");
+        }
+        hudba.zastav();
     }
 
     /** Výpis lokality podle GDD kap. 9: název velkými písmeny, popis, předměty, východy, kyslík. */
