@@ -1,6 +1,8 @@
 package org.vse.hlubina.data;
 
+import org.vse.hlubina.model.Interakce;
 import org.vse.hlubina.model.Lokalita;
+import org.vse.hlubina.model.Objekt;
 import org.vse.hlubina.model.Podminka;
 import org.vse.hlubina.model.Predmet;
 import org.vse.hlubina.model.Pruchod;
@@ -109,5 +111,61 @@ public class Validator {
         Set<String> ids = new HashSet<>();
         lokality.forEach(l -> ids.add(l.getId()));
         return ids;
+    }
+
+    static void overObjekty(List<Objekt> objekty, List<Lokalita> lokality, List<Predmet> predmety, String soubor) {
+        Set<String> lokalitaIds = idLokalit(lokality);
+        Set<String> ids = new HashSet<>();
+        for (Objekt o : objekty) {
+            if (o.getId() == null || o.getId().isBlank()) {
+                throw new DataException(soubor, "chybí id objektu");
+            }
+            if (!ids.add(o.getId())) {
+                throw new DataException(soubor, o.getId(), "duplicitní id");
+            }
+            if (o.getIdLokality() == null || !lokalitaIds.contains(o.getIdLokality())) {
+                throw new DataException(soubor, o.getId(), "lokalita '" + o.getIdLokality() + "' neexistuje");
+            }
+            if (o.getNazev() == null || o.getNazev().isBlank() || o.getPopis() == null || o.getPopis().isBlank()) {
+                throw new DataException(soubor, o.getId(), "chybí název nebo popis");
+            }
+        }
+        // skrytý předmět musí odkazovat na existující objekt, který ho odhalí
+        for (Predmet p : predmety) {
+            if (p.isSkryty() && !ids.contains(p.getOdhaluje())) {
+                throw new DataException("predmety.json", p.getId(), "objekt '" + p.getOdhaluje() + "' neexistuje");
+            }
+        }
+    }
+
+    static void overInterakce(List<Interakce> interakce, List<Lokalita> lokality, List<Predmet> predmety,
+                              List<Objekt> objekty, Set<String> idNpc, String soubor) {
+        Set<String> lokalitaIds = idLokalit(lokality);
+        Set<String> predmetIds = new HashSet<>();
+        predmety.forEach(p -> predmetIds.add(p.getId()));
+        Set<String> cileIds = new HashSet<>(idNpc);
+        objekty.forEach(o -> cileIds.add(o.getId()));
+        for (Interakce i : interakce) {
+            String zaznam = i.getPredmet() + " + " + i.getCil();
+            if (i.getPredmet() == null && i.getCil() == null) {
+                throw new DataException(soubor, zaznam, "musí mít předmět nebo cíl");
+            }
+            if (i.getPredmet() != null && !predmetIds.contains(i.getPredmet())) {
+                throw new DataException(soubor, zaznam, "předmět '" + i.getPredmet() + "' neexistuje");
+            }
+            if (i.getCil() != null && !cileIds.contains(i.getCil())) {
+                throw new DataException(soubor, zaznam, "cíl '" + i.getCil() + "' neexistuje");
+            }
+            if (i.getLokalita() != null && !lokalitaIds.contains(i.getLokalita())) {
+                throw new DataException(soubor, zaznam, "lokalita '" + i.getLokalita() + "' neexistuje");
+            }
+            if (i.getTextUspech() == null || i.getTextUspech().isBlank()) {
+                throw new DataException(soubor, zaznam, "chybí text úspěchu");
+            }
+            if (i.getJizProvedenoPriznak() != null
+                    && (i.getTextJizProvedeno() == null || i.getTextJizProvedeno().isBlank())) {
+                throw new DataException(soubor, zaznam, "chybí text 'už provedeno'");
+            }
+        }
     }
 }

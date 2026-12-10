@@ -225,10 +225,10 @@ Načítání dat (kap. 7)
 - [x] `lokality.json`: 9 lokalit (ID, název, popis, sousedé, příznak cíle; umístění předmětů a objektů je v `predmety.json` a `objekty.json`). Texty z GDD kap. 3.
 - [x] `pruchody.json`: 4 podmínky z tabulky v kap. 6.1 (typ podmínky: příznak světa / předmět v inventáři / kapitán nejde s hráčem, hláška při zablokování).
 - [x] `predmety.json`: 5 předmětů (skrytý, kdo ho odhalí, výchozí lokalita, příznak po prohlédnutí, např. zápisník nastaví `videl_zapisnik`).
-- [ ] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
-- [ ] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
+- [x] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
+- [x] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
 - [ ] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
-- [ ] `Validator` (hotovo pro nastavení, lokality, předměty a průchody; zbývá objekty, interakce, NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
+- [ ] `Validator` (hotovo pro nastavení, lokality, předměty, průchody, objekty a interakce; zbývá NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
 - [ ] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 
 Save a load (kap. 8)

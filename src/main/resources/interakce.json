@@ -1,0 +1,50 @@
+[
+  {
+    "predmet": "pacidlo",
+    "cil": "dvere",
+    "lokalita": "kajuta",
+    "jizProvedenoPriznak": "dvere_kajuty_otevrene",
+    "nastavPriznaky": ["dvere_kajuty_otevrene"],
+    "zmenaKysliku": 0,
+    "osetriKapitana": false,
+    "spotrebujePredmet": false,
+    "textUspech": "Zapřel ses páčidlem a dveře se se skřípěním otevřely.",
+    "textJizProvedeno": "Dveře už jsou otevřené."
+  },
+  {
+    "predmet": "lekarnicka",
+    "cil": "kapitan",
+    "lokalita": null,
+    "jizProvedenoPriznak": "kapitan_osetreny",
+    "nastavPriznaky": ["kapitan_osetreny", "kod_znam"],
+    "zmenaKysliku": 0,
+    "osetriKapitana": true,
+    "spotrebujePredmet": true,
+    "textUspech": "Obvázal jsi kapitánovi nohu.\nKapitán: „Díky. Kód ke kapsli je {kod}.“",
+    "textJizProvedeno": "Kapitán už je ošetřený."
+  },
+  {
+    "predmet": "svicka",
+    "cil": null,
+    "lokalita": null,
+    "jizProvedenoPriznak": null,
+    "nastavPriznaky": [],
+    "zmenaKysliku": 10,
+    "osetriKapitana": false,
+    "spotrebujePredmet": true,
+    "textUspech": "Zapálil jsi kyslíkovou svíčku. Dýchá se ti líp.",
+    "textJizProvedeno": null
+  },
+  {
+    "predmet": null,
+    "cil": "jistic",
+    "lokalita": "strojovna",
+    "jizProvedenoPriznak": "jistic_zapnuty",
+    "nastavPriznaky": ["jistic_zapnuty"],
+    "zmenaKysliku": 0,
+    "osetriKapitana": false,
+    "spotrebujePredmet": false,
+    "textUspech": "Zvedl jsi páku jističe. Záložní baterie ožila a proud teče do kapsle.",
+    "textJizProvedeno": "Jistič už je zapnutý."
+  }
+]
