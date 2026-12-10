@@ -1,0 +1,26 @@
+package org.vse.hlubina.model;
+
+import java.util.List;
+
+/** Textový výpis aktuální lokality podle GDD kap. 9 (po přesunu a po načtení hry). */
+public final class VypisLokality {
+    private VypisLokality() {
+    }
+
+    /** Název velkými písmeny, popis, viditelné předměty, východy a řádek s kyslíkem. */
+    public static String popis(HerniSvet svet) {
+        Lokalita lokalita = svet.getAktualniLokalita();
+        StringBuilder sb = new StringBuilder();
+        sb.append(lokalita.getNazev().toUpperCase()).append('\n');
+        sb.append(lokalita.getPopis()).append('\n');
+        List<Predmet> predmety = svet.predmetyVLokalite(lokalita.getId());
+        if (!predmety.isEmpty()) {
+            sb.append("Vidíš: ");
+            sb.append(String.join(", ", predmety.stream().map(p -> p.getNazev() + " (" + p.getId() + ")").toList()));
+            sb.append('\n');
+        }
+        sb.append("Východy: ").append(String.join(", ", lokalita.getSousede())).append('\n');
+        sb.append("Kyslík: ").append(svet.getKyslik());
+        return sb.toString();
+    }
+}

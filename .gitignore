@@ -39,3 +39,6 @@ build/
 .DS_Store
 ### Hudba (autorská práva, necommitovat) ###
 hudba/
+
+### Uložené hry ###
+saves/

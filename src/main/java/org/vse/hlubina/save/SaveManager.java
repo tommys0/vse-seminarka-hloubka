@@ -1,22 +1,184 @@
 package org.vse.hlubina.save;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import org.vse.hlubina.model.HerniSvet;
+import org.vse.hlubina.model.Predmet;
+import org.vse.hlubina.model.VypisLokality;
+import org.vse.hlubina.postavy.Kapitan;
 
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 
+/** Ukládání a načítání rozehrané hry do JSON souborů ve složce {@code saves/} (GDD kap. 8). */
 public class SaveManager {
+    static final String PRIPONA = ".json";
 
-    /** Uloží hru pod názvem (stávající save přepíše). Vrací text pro hráče. */
+    private final Path slozka;
+    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+    public SaveManager() {
+        this(Path.of("saves"));
+    }
+
+    public SaveManager(Path slozka) {
+        this.slozka = slozka;
+    }
+
+    /** Uloží hru pod názvem (stávající save se stejným názvem přepíše). Vrací text pro hráče. */
     public String uloz(String nazev, HerniSvet svet) {
-        throw new UnsupportedOperationException("TODO (A): uloz");
+        if (nazev == null || nazev.isBlank()) {
+            return "Zadej název uložené hry.";
+        }
+        String jmeno = nazev.trim();
+        if (!jmeno.matches("[a-z0-9_-]{1,40}")) {
+            return "Název smí mít jen malá písmena bez diakritiky, číslice, _ a - (nejvýš 40 znaků).";
+        }
+        Path cil = slozka.resolve(jmeno + PRIPONA);
+        Path docasny = slozka.resolve(jmeno + PRIPONA + ".tmp");
+        try {
+            Files.createDirectories(slozka);
+            try (Writer out = Files.newBufferedWriter(docasny, StandardCharsets.UTF_8)) {
+                gson.toJson(vytvorSave(svet), out);
+            }
+            Files.move(docasny, cil, StandardCopyOption.REPLACE_EXISTING);   // nepovedený zápis nezničí starý save
+        } catch (IOException e) {
+            return "Hru se nepodařilo uložit.";
+        }
+        return "Hra byla uložena jako „" + jmeno + "“.";
     }
 
-    /** Aplikuje uložený stav na čerstvě načtený svět. Vrací text pro hráče. */
+    /**
+     * Načte uloženou hru do světa. Bez názvu vypíše seznam uložených her. Při chybě se běžící hra nezmění.
+     * Nejdřív se save celý přečte a zkontroluje, až potom se stav použije.
+     */
     public String nahraj(String nazev, HerniSvet svet) {
-        throw new UnsupportedOperationException("TODO (A): nahraj");
+        if (nazev == null || nazev.isBlank()) {
+            List<String> ulozene = seznam();
+            return ulozene.isEmpty() ? "Nemáš žádnou uloženou hru."
+                    : "Uložené hry: " + String.join(", ", ulozene) + ".";
+        }
+        String jmeno = nazev.trim();
+        Path soubor = slozka.resolve(jmeno + PRIPONA);
+        if (!jmeno.matches("[a-z0-9_-]{1,40}") || !Files.isRegularFile(soubor)) {
+            return "Uloženou hru s tímto názvem nemám.";
+        }
+        UlozenaHra save;
+        try (Reader in = Files.newBufferedReader(soubor, StandardCharsets.UTF_8)) {
+            save = gson.fromJson(in, UlozenaHra.class);
+        } catch (IOException | JsonParseException e) {
+            return "Uloženou hru se nepodařilo načíst.";
+        }
+        if (!jePlatna(save, svet)) {
+            return "Uloženou hru se nepodařilo načíst.";
+        }
+        pouzij(save, svet);
+        return "Hra „" + jmeno + "“ byla načtena.\n\n" + VypisLokality.popis(svet);
     }
 
+    /** Názvy uložených her, seřazené podle abecedy. */
     public List<String> seznam() {
-        throw new UnsupportedOperationException("TODO (A): seznam");
+        if (!Files.isDirectory(slozka)) {
+            return List.of();
+        }
+        try (Stream<Path> soubory = Files.list(slozka)) {
+            return soubory.map(p -> p.getFileName().toString())
+                    .filter(n -> n.endsWith(PRIPONA))
+                    .map(n -> n.substring(0, n.length() - PRIPONA.length()))
+                    .sorted()
+                    .toList();
+        } catch (IOException e) {
+            return List.of();
+        }
+    }
+
+    // ---------- převod mezi světem a savem ----------
+
+    private UlozenaHra vytvorSave(HerniSvet svet) {
+        List<String> inventar = svet.getInventar().getPredmety().stream().map(Predmet::getId).toList();
+        Map<String, String> mimoVychozi = new HashMap<>();
+        svet.getUmisteniPredmetu().forEach((id, lokalita) -> {
+            Predmet p = svet.getPredmet(id);
+            if (p != null && !lokalita.equals(p.getVychoziLokalita())) {
+                mimoVychozi.put(id, lokalita);
+            }
+        });
+        Kapitan kapitan = svet.getKapitan();
+        return new UlozenaHra(
+                svet.getAktualniLokalita().getId(),
+                svet.getKyslik(),
+                svet.getSpravnyKod(),
+                inventar,
+                mimoVychozi,
+                new ArrayList<>(svet.getSpotrebovane()),
+                new ArrayList<>(svet.getOdhalene()),
+                new ArrayList<>(svet.getPriznaky()),
+                kapitan == null ? null : kapitan.getStav().name(),
+                kapitan == null ? null : kapitan.getIdLokality());
+    }
+
+    /** Zkontroluje, že save odkazuje jen na věci, které ve hře existují. Nic se tu nemění. */
+    private boolean jePlatna(UlozenaHra save, HerniSvet svet) {
+        if (save == null || save.lokalitaHrace() == null || save.kodKapsle() == null || save.inventar() == null
+                || save.umisteniMimoVychozi() == null || save.spotrebovane() == null || save.odhalene() == null
+                || save.priznaky() == null) {
+            return false;
+        }
+        if (svet.getLokalita(save.lokalitaHrace()) == null
+                || save.inventar().size() > svet.getInventar().getKapacita()) {
+            return false;
+        }
+        for (String id : concat(save.inventar(), save.spotrebovane(), save.odhalene(), save.umisteniMimoVychozi().keySet())) {
+            if (id == null || svet.getPredmet(id) == null) {
+                return false;
+            }
+        }
+        for (String lokalita : save.umisteniMimoVychozi().values()) {
+            if (lokalita == null || svet.getLokalita(lokalita) == null) {
+                return false;
+            }
+        }
+        if (svet.getKapitan() != null) {
+            if (save.kapitanStav() == null || save.kapitanLokalita() == null
+                    || svet.getLokalita(save.kapitanLokalita()) == null) {
+                return false;
+            }
+            try {
+                Kapitan.Stav.valueOf(save.kapitanStav());
+            } catch (IllegalArgumentException e) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void pouzij(UlozenaHra save, HerniSvet svet) {
+        svet.obnovStav(save.lokalitaHrace(), save.kyslik(), save.kodKapsle(), save.inventar(),
+                save.umisteniMimoVychozi(), save.spotrebovane(), save.odhalene(), save.priznaky());
+        Kapitan kapitan = svet.getKapitan();
+        if (kapitan != null) {
+            kapitan.nastavStav(Kapitan.Stav.valueOf(save.kapitanStav()));
+            kapitan.presunNaLokalitu(save.kapitanLokalita());
+        }
+    }
+
+    @SafeVarargs
+    private static List<String> concat(java.util.Collection<String>... casti) {
+        List<String> vsechno = new ArrayList<>();
+        for (java.util.Collection<String> c : casti) {
+            vsechno.addAll(c);
+        }
+        return vsechno;
     }
 }
