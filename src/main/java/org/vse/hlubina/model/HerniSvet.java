@@ -304,6 +304,51 @@ public class HerniSvet {
 
     // ---------- pro save (A) ----------
 
+    /**
+     * Přepíše celý stav hry stavem z uložené hry (nahraj). Vychází z výchozího rozmístění předmětů
+     * a použije jen rozdíly, které jsou v save. Id musí zkontrolovat volající (SaveManager) předem,
+     * aby se při chybném save hra nezměnila jen napůl.
+     */
+    public void obnovStav(String lokalita, int kyslik, String kod, Collection<String> idInventar,
+                          Map<String, String> umisteniMimoVychozi, Collection<String> spotrebovane,
+                          Collection<String> odhalene, Collection<String> priznaky) {
+        this.aktualniLokalita = lokalita;
+        this.kyslik = kyslik;
+        this.spravnyKod = kod;
+        this.idKonce = null;
+
+        this.priznaky.clear();
+        this.priznaky.addAll(priznaky);
+        this.odhalene.clear();
+        this.odhalene.addAll(odhalene);
+        this.spotrebovane.clear();
+        this.spotrebovane.addAll(spotrebovane);
+
+        umisteni.clear();
+        for (Predmet p : predmety.values()) {
+            if (p.getVychoziLokalita() != null) {
+                umisteni.put(p.getId(), p.getVychoziLokalita());
+            }
+        }
+        umisteni.putAll(umisteniMimoVychozi);
+        for (String id : spotrebovane) {
+            umisteni.remove(id);
+        }
+
+        for (Predmet p : inventar.getPredmety()) {
+            inventar.odeber(p.getId());
+        }
+        for (String id : idInventar) {
+            umisteni.remove(id);
+            inventar.pridej(predmety.get(id));
+        }
+
+        if (jeKyslikVycerpan()) {
+            ukonciHru(KONEC_KYSLIK);
+        }
+    }
+
+
     public Set<String> getPriznaky() { return Collections.unmodifiableSet(priznaky); }
     public Set<String> getOdhalene() { return Collections.unmodifiableSet(odhalene); }
     public Set<String> getSpotrebovane() { return Collections.unmodifiableSet(spotrebovane); }
