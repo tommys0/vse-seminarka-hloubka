@@ -103,6 +103,7 @@ class DialogTest {
         svet.presunHrace("kajuta");
         assertEquals("Nikdo takový tu není.", mluv.proved(new String[]{"kapitan"}));
         assertTrue(mluv.proved(new String[]{"marie"}).contains("MARIE:"));
+        assertTrue(mluv.proved(new String[]{"MARIE"}).contains("MARIE:"));
         assertFalse(dialog.jeAktivni());
 
         svet.presunHrace("ridici");

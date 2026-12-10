@@ -41,6 +41,14 @@ class KapitanTest {
     }
 
     @Test
+    void textPoOsetreniDosadiKod() {
+        Kapitan kapitan = new Kapitan();
+        String text = kapitan.textPoOsetreni("482910");
+        assertTrue(text.contains("Obvázal jsi kapitánovi nohu."));
+        assertTrue(text.contains("482910"));
+    }
+
+    @Test
     void nacteniNpcZJsonu() {
         Map<String, Npc> npc = Npc.nactiNpc();
         assertEquals(2, npc.size());

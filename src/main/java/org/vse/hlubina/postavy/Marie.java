@@ -1,15 +1,8 @@
 package org.vse.hlubina.postavy;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonParseException;
 import org.vse.hlubina.data.DataException;
 import org.vse.hlubina.model.HerniSvet;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
@@ -50,17 +43,7 @@ public class Marie extends Npc {
     }
 
     private static MarieData nactiData(String soubor) {
-        MarieData data;
-        try (InputStream in = Marie.class.getResourceAsStream("/" + soubor)) {
-            if (in == null) {
-                throw new DataException(soubor, "soubor nebyl nalezen v resources");
-            }
-            try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-                data = new Gson().fromJson(reader, MarieData.class);
-            }
-        } catch (IOException | JsonParseException e) {
-            throw new DataException(soubor, "soubor nejde přečíst: " + e.getMessage());
-        }
+        MarieData data = JsonNacitac.nacti(soubor, MarieData.class);
 
         if (data == null || data.napovedy() == null || data.varovani() == null) {
             throw new DataException(soubor, "chybí nápovědy nebo varování");

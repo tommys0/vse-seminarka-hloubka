@@ -1,15 +1,8 @@
 package org.vse.hlubina.postavy;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonParseException;
 import org.vse.hlubina.data.DataException;
 import org.vse.hlubina.model.HerniSvet;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -45,20 +38,18 @@ public class Dialog {
     }
 
     private static List<DialogData> nactiData(String soubor) {
-        DialogData[] data;
-        try (InputStream in = Dialog.class.getResourceAsStream("/" + soubor)) {
-            if (in == null) {
-                throw new DataException(soubor, "soubor nebyl nalezen v resources");
-            }
-            try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-                data = new Gson().fromJson(reader, DialogData[].class);
-            }
-        } catch (IOException | JsonParseException e) {
-            throw new DataException(soubor, "soubor nejde přečíst: " + e.getMessage());
-        }
+        DialogData[] data = JsonNacitac.nacti(soubor, DialogData[].class);
 
         if (data == null || data.length == 0) {
             throw new DataException(soubor, "soubor neobsahuje žádné dialogy");
+        }
+        for (DialogData d : data) {
+            if (d.npcId() == null || d.npcId().isBlank() || d.stav() == null || d.stav().isBlank()) {
+                throw new DataException(soubor, "chybí npcId nebo stav u dialogu");
+            }
+            if (d.uvodniReplika() == null || d.uvodniReplika().isBlank()) {
+                throw new DataException(soubor, d.npcId(), "chybí úvodní replika dialogu");
+            }
         }
         return List.of(data);
     }

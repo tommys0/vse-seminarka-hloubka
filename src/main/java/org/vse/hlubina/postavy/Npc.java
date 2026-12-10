@@ -1,14 +1,7 @@
 package org.vse.hlubina.postavy;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonParseException;
 import org.vse.hlubina.data.DataException;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -88,17 +81,7 @@ public class Npc {
     }
 
     static Map<String, Npc> nactiNpc(String soubor) {
-        NpcData[] data;
-        try (InputStream in = Npc.class.getResourceAsStream("/" + soubor)) {
-            if (in == null) {
-                throw new DataException(soubor, "soubor nebyl nalezen v resources");
-            }
-            try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-                data = new Gson().fromJson(reader, NpcData[].class);
-            }
-        } catch (IOException | JsonParseException e) {
-            throw new DataException(soubor, "soubor nejde přečíst: " + e.getMessage());
-        }
+        NpcData[] data = JsonNacitac.nacti(soubor, NpcData[].class);
 
         if (data == null || data.length == 0) {
             throw new DataException(soubor, "soubor neobsahuje žádné NPC");

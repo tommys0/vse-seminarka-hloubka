@@ -1,14 +1,7 @@
 package org.vse.hlubina.postavy;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonParseException;
 import org.vse.hlubina.data.DataException;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
-import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -62,17 +55,7 @@ public class Konec {
     }
 
     static Map<String, Konec> nactiKonce(String soubor) {
-        Konec[] data;
-        try (InputStream in = Konec.class.getResourceAsStream("/" + soubor)) {
-            if (in == null) {
-                throw new DataException(soubor, "soubor nebyl nalezen v resources");
-            }
-            try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-                data = new Gson().fromJson(reader, Konec[].class);
-            }
-        } catch (IOException | JsonParseException e) {
-            throw new DataException(soubor, "soubor nejde přečíst: " + e.getMessage());
-        }
+        Konec[] data = JsonNacitac.nacti(soubor, Konec[].class);
 
         if (data == null || data.length == 0) {
             throw new DataException(soubor, "soubor neobsahuje žádné konce");
