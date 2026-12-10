@@ -89,6 +89,9 @@ public class Hra {
             cekaNaPotvrzeniKonce = true;
             return "Opravdu skončit? (ano/ne)";
         }
+        if (nazev.matches("\\d+")) {
+            return "Kód se zadává příkazem: zadej <kód> (v záchranné kapsli).";
+        }
         Prikaz prikaz = prikazy.get(nazev);
         if (prikaz == null) {
             return "Tomu nerozumím. Napiš napoveda pro seznam příkazů.";

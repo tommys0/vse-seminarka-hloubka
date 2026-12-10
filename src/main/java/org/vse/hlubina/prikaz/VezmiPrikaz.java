@@ -48,6 +48,13 @@ public class VezmiPrikaz implements Prikaz {
                 return "To se vzít nedá.";
             }
 
+            org.vse.hlubina.postavy.Kapitan kapitan = svet.getKapitan();
+            if (kapitan != null && kapitan.jeVLokalite(aktualni.getId())
+                    && odpovida(kapitan.getId(), kapitan.getJmeno(), hledany)) {
+                return "Kapitána nemůžeš jen tak vzít. Promluv si s ním (mluv kapitan). "
+                        + "Až ho ošetříš lékárničkou, může jít s tebou.";
+            }
+
             return "Nic takového tu není.";
         }
 

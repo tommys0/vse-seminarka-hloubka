@@ -19,6 +19,7 @@ class HraTest {
         Hra hra = new Hra(svet, nacitac.getNastaveni());
 
         assertTrue(hra.zpracujVstup("jdi predni").contains("zaseklé"));       // dveře jsou zavřené
+        assertTrue(hra.zpracujVstup("123456").contains("zadej <kód>"));     // holé číslo = nápověda, ne chyba
         assertTrue(hra.zpracujVstup("prohledni palanda").contains("páčidlo"));
         hra.zpracujVstup("vezmi pacidlo");
         hra.zpracujVstup("pouzij pacidlo dvere");
