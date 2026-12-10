@@ -6,6 +6,7 @@ import org.vse.hlubina.data.Nastaveni;
 import org.vse.hlubina.model.HerniSvet;
 import org.vse.hlubina.model.Lokalita;
 import org.vse.hlubina.model.Predmet;
+import org.vse.hlubina.prikaz.Hra;
 import org.vse.hlubina.zvuk.Hudba;
 
 import java.nio.file.Path;
@@ -36,12 +37,19 @@ public class Main {
         System.out.println();
         System.out.println(popisLokality(svet));
 
-        // Dočasně, než bude hotová herní smyčka (Hra): drží program naživu, aby hrála hudba.
-        System.out.println();
-        System.out.println("(Herní smyčka zatím chybí. Napiš konec pro ukončení.)");
+        Hra hra = new Hra();
         Scanner vstup = new Scanner(System.in);
-        while (vstup.hasNextLine() && !vstup.nextLine().trim().equalsIgnoreCase("konec")) {
-            System.out.println("Zatím umím jen úvod. Napiš konec pro ukončení.");
+        while (!hra.jeKonec()) {
+            System.out.print("> ");
+            if (!vstup.hasNextLine()) {
+                break;
+            }
+            String radek = vstup.nextLine();
+            // Dočasně: konec řeší Main, dokud Hra nemá vlastní příkaz konec (GDD kap. 9, s potvrzením).
+            if (radek.trim().equalsIgnoreCase("konec")) {
+                break;
+            }
+            System.out.println(hra.zpracujVstup(radek));
         }
         hudba.zastav();
     }
