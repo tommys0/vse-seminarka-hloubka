@@ -6,7 +6,9 @@ import org.vse.hlubina.model.Objekt;
 import org.vse.hlubina.model.Podminka;
 import org.vse.hlubina.model.Predmet;
 import org.vse.hlubina.model.Pruchod;
+import org.vse.hlubina.postavy.Npc;
 
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -165,6 +167,22 @@ public class Validator {
             if (i.getJizProvedenoPriznak() != null
                     && (i.getTextJizProvedeno() == null || i.getTextJizProvedeno().isBlank())) {
                 throw new DataException(soubor, zaznam, "chybí text 'už provedeno'");
+            }
+        }
+    }
+
+    static void overStartovniLokalitu(Nastaveni n, List<Lokalita> lokality, String soubor) {
+        if (!idLokalit(lokality).contains(n.startovniLokalita())) {
+            throw new DataException(soubor, "startovniLokalita", "lokalita '" + n.startovniLokalita() + "' neexistuje");
+        }
+    }
+
+    /** Každá postava s pevnou lokalitou musí stát v existující lokalitě (MARIE je všude, lokalitu nemá). */
+    static void overNpc(Collection<Npc> npc, List<Lokalita> lokality, String soubor) {
+        Set<String> lokalitaIds = idLokalit(lokality);
+        for (Npc n : npc) {
+            if (!n.isVsudeDostupne() && !lokalitaIds.contains(n.getIdLokality())) {
+                throw new DataException(soubor, n.getId(), "lokalita '" + n.getIdLokality() + "' neexistuje");
             }
         }
     }
