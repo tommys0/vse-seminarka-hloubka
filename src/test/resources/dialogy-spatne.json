@@ -1,0 +1,10 @@
+[
+  {
+    "npcId": "kapitan",
+    "stav": "ZRANENY",
+    "uvodniReplika": "Testovací dialog bez volby, která ho ukončí.",
+    "volby": [
+      { "text": "Dál", "odpoved": "Pokračuj.", "novyStavKapitana": null, "ukonciDialog": false }
+    ]
+  }
+]

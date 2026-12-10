@@ -28,6 +28,7 @@ import java.util.Set;
 public class Nacitac {
     static final String SOUBOR_NASTAVENI = "nastaveni.json";
     static final String ID_KAPITANA = "kapitan";
+    static final String SOUBOR_DIALOGY = "dialogy.json";
     static final String SOUBOR_LOKALITY = "lokality.json";
     static final String SOUBOR_PRUCHODY = "pruchody.json";
     static final String SOUBOR_PREDMETY = "predmety.json";
@@ -51,6 +52,7 @@ public class Nacitac {
 
         Validator.overStartovniLokalitu(n, lokality, SOUBOR_NASTAVENI);
         Validator.overNpc(npc.values(), lokality, "npc.json");
+        overDialogy(SOUBOR_DIALOGY, npc);
 
         HerniSvet svet = new HerniSvet(lokality, predmety, objekty, pruchody, n.startovniLokalita(),
                 n.pocatecniKyslik(), n.kapacitaInventare(), n.cenaPresunu(), n.cenaPresunuSKapitanem());
@@ -191,6 +193,12 @@ public class Nacitac {
         }
         Validator.overInterakce(vysledek, lokality, predmety, objekty, idNpc, soubor);
         return vysledek;
+    }
+
+    /** Zkontroluje dialogy.json proti postavám z npc.json (načítá je i třída Dialog, tady jde jen o kontrolu). */
+    void overDialogy(String soubor, Map<String, Npc> npc) {
+        Validator.DialogZaznam[] data = cti(soubor, Validator.DialogZaznam[].class);
+        Validator.overDialogy(List.of(data), npc, soubor);
     }
 
     /** Přečte JSON soubor z resources. Chybějící nebo rozbitý soubor = DataException s názvem souboru. */

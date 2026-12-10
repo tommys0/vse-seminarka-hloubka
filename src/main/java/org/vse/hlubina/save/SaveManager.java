@@ -7,6 +7,7 @@ import org.vse.hlubina.model.HerniSvet;
 import org.vse.hlubina.model.Predmet;
 import org.vse.hlubina.model.VypisLokality;
 import org.vse.hlubina.postavy.Kapitan;
+import org.vse.hlubina.postavy.Marie;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -39,12 +40,24 @@ public class SaveManager {
     private final Path slozka;
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
+    private final Marie marie;   // může být null, pak se varování MARIE neukládají
+
     public SaveManager() {
-        this(Path.of("saves"));
+        this(Path.of("saves"), null);
     }
 
     public SaveManager(Path slozka) {
+        this(slozka, null);
+    }
+
+    /** Hra s MARIE: ukládá i to, která varování o kyslíku už zazněla, aby se po načtení neopakovala. */
+    public SaveManager(Marie marie) {
+        this(Path.of("saves"), marie);
+    }
+
+    public SaveManager(Path slozka, Marie marie) {
         this.slozka = slozka;
+        this.marie = marie;
     }
 
     /** Uloží hru pod názvem (stávající save se stejným názvem přepíše). Vrací text pro hráče. */
@@ -136,7 +149,8 @@ public class SaveManager {
                 new ArrayList<>(svet.getOdhalene()),
                 new ArrayList<>(svet.getPriznaky()),
                 kapitan == null ? null : kapitan.getStav().name(),
-                kapitan == null ? null : kapitan.getIdLokality());
+                kapitan == null ? null : kapitan.getIdLokality(),
+                marie == null ? List.of() : marie.getZobrazenaVarovani().stream().sorted().toList());
     }
 
     /** Zkontroluje, že save odkazuje jen na věci, které ve hře existují. Nic se tu nemění. */
@@ -181,6 +195,9 @@ public class SaveManager {
         if (kapitan != null) {
             kapitan.nastavStav(Kapitan.Stav.valueOf(save.kapitanStav()));
             kapitan.presunNaLokalitu(save.kapitanLokalita());
+        }
+        if (marie != null) {
+            marie.nastavZobrazenaVarovani(save.varovaniMarie());   // null (starší save) = žádné varování ještě nezaznělo
         }
     }
 

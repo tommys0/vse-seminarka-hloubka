@@ -5,6 +5,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.vse.hlubina.data.Nacitac;
 import org.vse.hlubina.model.HerniSvet;
 import org.vse.hlubina.postavy.Kapitan;
+import org.vse.hlubina.postavy.Marie;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -60,5 +61,16 @@ class SaveManagerTest {
         assertEquals("Uloženou hru se nepodařilo načíst.", save.nahraj("spatne", nova));
         assertEquals("zadni", nova.getAktualniLokalita().getId());
         assertEquals(kyslik, nova.getKyslik());
+
+        // varování MARIE se uloží a po načtení se neopakují
+        Marie marieHra = new Marie(hra);
+        assertTrue(marieHra.zkontrolujVarovani(9).isPresent());
+        SaveManager sMarii = new SaveManager(slozka, marieHra);
+        sMarii.uloz("smarii", hra);
+        HerniSvet jina = nacitac.nactiSvet();
+        Marie marieJina = new Marie(jina);
+        new SaveManager(slozka, marieJina).nahraj("smarii", jina);
+        assertEquals(marieHra.getZobrazenaVarovani(), marieJina.getZobrazenaVarovani());
+        assertTrue(marieJina.zkontrolujVarovani(9).isEmpty());
     }
 }

@@ -233,11 +233,11 @@ Načítání dat (kap. 7)
 - [x] `objekty.json`: 5 objektů (dvere, plaketa, jistic, palanda, skrinka).
 - [x] `interakce.json`: 4 platné kombinace z kap. 6.4 (předmět + cíl, kde, podmínka, výsledek, spotřebuje se, text úspěchu, text „už provedeno“).
 - [x] `Nacitac.nactiSvet()`: sestaví `HerniSvet` ze všech souborů.
-- [ ] `Validator` (hotovo pro nastavení, lokality, předměty, průchody, objekty a interakce; zbývá NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
+- [x] `Validator` (nastavení, lokality, předměty, průchody, objekty, interakce, NPC a dialogy): když data odkazují na neexistující ID nebo soubor chybí, hra se **nespustí** a vypíše, který soubor a záznam je chybný.
 - [x] Unit testy: načtení správných dat, chybějící soubor, neexistující ID.
 
 Save a load (kap. 8)
-- [ ] `UlozenaHra` (DTO, hotové až na stav questů a varování MARIE, které doplní D): lokalita hráče, kyslík, vygenerovaný kód kapsle, inventář, umístění předmětů mimo výchozí místo, spotřebované předměty, odhalené skryté předměty, příznaky, stav a lokalita kapitána, stav questů a kroků, které varování MARIE už zazněla.
+- [x] `UlozenaHra` (DTO; stav questů vyplyne z uložených příznaků, varování MARIE jsou v `varovaniMarie`): lokalita hráče, kyslík, vygenerovaný kód kapsle, inventář, umístění předmětů mimo výchozí místo, spotřebované předměty, odhalené skryté předměty, příznaky, stav a lokalita kapitána, stav questů a kroků, které varování MARIE už zazněla.
 - [x] `SaveManager.uloz(název)`: uloží jen změny oproti výchozím datům, přepíše stejný název, bez názvu vrátí „Zadej název uložené hry.“
 - [x] `SaveManager.nahraj(název)`: stav ze save se aplikuje na čerstvě načtená data. Po načtení vypíše potvrzení, popis lokality a kyslík. Bez názvu vypíše seznam uložených her.
 - [x] Chyby: neexistující save „Uloženou hru s tímto názvem nemám.“, poškozený „Uloženou hru se nepodařilo načíst.“ (běžící hra pokračuje beze změny).

@@ -2,6 +2,8 @@ package org.vse.hlubina.data;
 
 import org.junit.jupiter.api.Test;
 
+import org.vse.hlubina.postavy.Npc;
+
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,5 +27,11 @@ class NeplatnaDataTest {
                 () -> nacitac.nactiPruchody("pruchody-spatne.json", dobreLokality, predmety));
         assertTrue(pruchody.getMessage().contains("pruchody-spatne.json"), pruchody.getMessage());
         assertTrue(pruchody.getMessage().contains("kajuta -> neexistuje"), pruchody.getMessage());
+
+        // dialog, ze kterého by hráč nemohl odejít
+        DataException dialog = assertThrows(DataException.class,
+                () -> nacitac.overDialogy("dialogy-spatne.json", Npc.nactiNpc()));
+        assertTrue(dialog.getMessage().contains("dialogy-spatne.json"), dialog.getMessage());
+        assertTrue(dialog.getMessage().contains("kapitan / ZRANENY"), dialog.getMessage());
     }
 }

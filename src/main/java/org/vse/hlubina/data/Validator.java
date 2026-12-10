@@ -10,6 +10,7 @@ import org.vse.hlubina.postavy.Npc;
 
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.List;
 import java.util.Set;
 
@@ -183,6 +184,48 @@ public class Validator {
         for (Npc n : npc) {
             if (!n.isVsudeDostupne() && !lokalitaIds.contains(n.getIdLokality())) {
                 throw new DataException(soubor, n.getId(), "lokalita '" + n.getIdLokality() + "' neexistuje");
+            }
+        }
+    }
+
+    /** Zjednodušený záznam dialogu z dialogy.json, jen pole, která validátor kontroluje. */
+    record DialogZaznam(String npcId, String stav, String uvodniReplika, List<VolbaZaznam> volby) { }
+
+    record VolbaZaznam(String text, String odpoved, String novyStavKapitana, boolean ukonciDialog) { }
+
+    /**
+     * Dialogy musí patřit existující postavě v jejím existujícím stavu a každý dialog musí mít volbu,
+     * která ho ukončí (GDD kap. 6.6), jinak by hráč v dialogu uvízl.
+     */
+    static void overDialogy(List<DialogZaznam> dialogy, Map<String, Npc> npc, String soubor) {
+        for (DialogZaznam d : dialogy) {
+            String zaznam = d.npcId() + " / " + d.stav();
+            Npc postava = npc.get(d.npcId());
+            if (postava == null) {
+                throw new DataException(soubor, zaznam, "postava '" + d.npcId() + "' neexistuje v npc.json");
+            }
+            if (d.stav() == null || !postava.getStavy().contains(d.stav())) {
+                throw new DataException(soubor, zaznam, "postava nemá stav '" + d.stav() + "'");
+            }
+            if (d.volby() == null || d.volby().isEmpty()) {
+                throw new DataException(soubor, zaznam, "dialog nemá žádné volby");
+            }
+            boolean maKonec = false;
+            for (VolbaZaznam v : d.volby()) {
+                if (v.text() == null || v.text().isBlank() || v.odpoved() == null || v.odpoved().isBlank()) {
+                    throw new DataException(soubor, zaznam, "volba nemá text nebo odpověď");
+                }
+                if (v.novyStavKapitana() != null) {
+                    try {
+                        org.vse.hlubina.postavy.Kapitan.Stav.valueOf(v.novyStavKapitana());
+                    } catch (IllegalArgumentException e) {
+                        throw new DataException(soubor, zaznam, "neznámý stav kapitána '" + v.novyStavKapitana() + "'");
+                    }
+                }
+                maKonec |= v.ukonciDialog();
+            }
+            if (!maKonec) {
+                throw new DataException(soubor, zaznam, "žádná volba dialog neukončí");
             }
         }
     }
