@@ -41,7 +41,7 @@ public class JdiPrikaz implements Prikaz {
         Lokalita cilovaLokalita = svet.getLokalita(cil);
 
         if (cilovaLokalita == null) {
-            return "Taková lokalita neexistuje.";
+            return "Takové místo na lodi neznám.";
         }
 
         String blokovani = svet.hlaskaZablokovani(cil);
@@ -53,7 +53,7 @@ public class JdiPrikaz implements Prikaz {
         HerniSvet.VysledekPresunu vysledek = svet.presun(cil);
 
         if (vysledek != HerniSvet.VysledekPresunu.PRESUNUTO) {
-            return "Tam se teď nemůžeš dostat.";
+            return "Odsud se tam přímo dostat nedá.";
         }
 
         return VypisLokality.popis(svet);

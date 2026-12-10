@@ -37,7 +37,7 @@
   {
     "id": "zadni",
     "nazev": "Zadní chodba",
-    "popis": "Druhé rozcestí lodi. Na podlaze stojí voda po kotníky. Dveře ke kapsli jsou bez proudu zavřené.",
+    "popis": "Druhé rozcestí lodi. Na podlaze stojí voda po kotníky. Na konci chodby jsou přetlakové dveře ke kapsli.",
     "sousede": ["predni", "osetrovna", "strojovna", "kapsle"],
     "cil": false
   },
