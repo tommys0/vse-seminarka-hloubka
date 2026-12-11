@@ -28,7 +28,8 @@ public class Main {
             return;
         }
 
-        Hudba hudba = new Hudba(nastaveni.hudba() == null ? null : Path.of(nastaveni.hudba()));
+        Hudba hudba = new Hudba(nastaveni.hudba() == null ? null : Path.of(nastaveni.hudba()),
+                nastaveni.hlasitostHudby() == null ? 1.0 : nastaveni.hlasitostHudby());
         hudba.spust();   // bez souboru s hudbou hra prostě hraje potichu
 
         System.out.println(nastaveni.uvodniText());

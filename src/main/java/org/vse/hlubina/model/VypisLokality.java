@@ -29,7 +29,7 @@ public final class VypisLokality {
             sb.append("Je tu: kapitán Novotný\n");
         }
         sb.append("Východy: ").append(String.join(", ", lokalita.getSousede())).append('\n');
-        sb.append("Kyslík: ").append(svet.getKyslik());
+        sb.append("Kyslík: ").append(Math.max(0, svet.getKyslik()));
         return sb.toString();
     }
 }

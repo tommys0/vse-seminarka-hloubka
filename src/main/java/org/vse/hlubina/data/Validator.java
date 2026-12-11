@@ -25,6 +25,9 @@ public class Validator {
         zaporne(n.bonusSvicky(), "bonusSvicky", soubor, true);
         zaporne(n.kapacitaInventare(), "kapacitaInventare", soubor, false);
         zaporne(n.delkaKodu(), "delkaKodu", soubor, false);
+        if (n.hlasitostHudby() != null && (n.hlasitostHudby() < 0 || n.hlasitostHudby() > 1)) {
+            throw new DataException(soubor, "hlasitostHudby", "hlasitost musí být od 0 do 1");
+        }
         if (n.startovniLokalita() == null || n.startovniLokalita().isBlank()) {
             throw new DataException(soubor, "startovniLokalita", "chybí startovní lokalita");
         }

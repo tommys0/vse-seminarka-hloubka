@@ -33,7 +33,7 @@ public class ZadejPrikaz implements Prikaz {
             return "";   // závěrečný text vypíše Hra
         }
         svet.zmenKyslik(-nastaveni.trestZaSpatnyKod());
-        return "Nesprávný kód. Systém se resetuje…\nKyslík: " + svet.getKyslik();
+        return "Nesprávný kód. Systém se resetuje…\nKyslík: " + Math.max(0, svet.getKyslik());
     }
 
     private static String slovo(int pocet) {
