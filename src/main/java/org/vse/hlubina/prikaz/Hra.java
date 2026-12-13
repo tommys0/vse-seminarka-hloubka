@@ -8,6 +8,7 @@ import org.vse.hlubina.postavy.Konec;
 import org.vse.hlubina.postavy.Marie;
 import org.vse.hlubina.postavy.MluvPrikaz;
 import org.vse.hlubina.postavy.Npc;
+import org.vse.hlubina.postavy.QuestManager;
 import org.vse.hlubina.save.SaveManager;
 
 import java.util.Arrays;
@@ -22,6 +23,7 @@ public class Hra {
     private final Map<String, Prikaz> prikazy = new LinkedHashMap<>();
     private final Dialog dialog;
     private final Marie marie;
+    private final QuestManager questManager;
     private final Map<String, Konec> konce;
 
     private boolean konec = false;
@@ -31,6 +33,7 @@ public class Hra {
         this.svet = svet;
         this.marie = new Marie(svet);
         this.dialog = new Dialog(svet, svet::getSpravnyKod);
+        this.questManager = new QuestManager(svet);
         this.konce = Konec.nactiKonce();
         SaveManager save = new SaveManager(marie);
 
@@ -48,7 +51,7 @@ public class Hra {
         registruj(new ZadejPrikaz(svet, nastaveni));
         registruj(new InventarPrikaz(svet));
         registruj(new StavPrikaz(svet));
-        registruj(new UkolyPrikaz(svet));
+        registruj(new UkolyPrikaz(questManager));
         registruj(new NapovedaPrikaz());
         registruj(new UlozPrikaz(svet, save));
         registruj(new NahrajPrikaz(svet, save));
@@ -125,6 +128,7 @@ public class Hra {
 
     /** Po každém příkazu: konec hry (kyslík, kód) nebo varování MARIE o nízkém kyslíku. */
     private String poPrikazu(String odpoved) {
+        questManager.vyhodnot();
         StringBuilder sb = new StringBuilder(odpoved);
         if (svet.isKonec()) {
             konec = true;
