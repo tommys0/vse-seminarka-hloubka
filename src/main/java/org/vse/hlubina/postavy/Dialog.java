@@ -7,6 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+/**
+ * Průběh rozhovoru s NPC podle stavu postavy a příznaků světa.
+ * @author Jiří Jež
+ */
 public class Dialog {
     private static final String SOUBOR_DIALOGY = "dialogy.json";
 
@@ -54,6 +58,7 @@ public class Dialog {
         return List.of(data);
     }
 
+    /** Zahájí dialog s postavou podle jejího aktuálního stavu a vypíše úvodní repliku s volbami. */
     public String zahaj(Npc npc) {
         if (npc == null) {
             return "Nikdo takový tu není.";
@@ -79,6 +84,7 @@ public class Dialog {
         return dosadKod(nalezeny.uvodniReplika()) + "\n" + formatujVolby(aktualniVolby);
     }
 
+    /** Zpracuje číselnou volbu hráče (1 až N), aplikuje její důsledky a posune nebo ukončí dialog. */
     public String odpovez(int volba) {
         if (!aktivni) {
             return "Teď s nikým nemluvíš.";
@@ -104,6 +110,7 @@ public class Dialog {
         return odpoved + "\n" + formatujVolby(aktualniVolby);
     }
 
+    /** Převede textový vstup hráče na číslo volby; při neplatném vstupu nechá dialog otevřený. */
     public String zpracujVstup(String vstup) {
         if (!aktivni) {
             return "Teď s nikým nemluvíš.";
@@ -145,6 +152,7 @@ public class Dialog {
         }
     }
 
+    /** Skryje už splněné jednorázové volby; zbytek se pak přečísluje od 1. */
     private List<Volba> vyfiltrujVolby(List<Volba> volby) {
         if (volby == null) {
             return List.of();
@@ -165,6 +173,7 @@ public class Dialog {
         return sb.toString();
     }
 
+    /** Nahradí zástupný text {kod} aktuálním kódem kapsle. */
     private String dosadKod(String text) {
         if (text == null) {
             return "";

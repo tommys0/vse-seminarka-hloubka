@@ -7,6 +7,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit testy načítání konců hry a formátování závěrečného výpisu.
+ * @author Jiří Jež
+ */
 class KonecTest {
 
     @Test

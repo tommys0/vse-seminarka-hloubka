@@ -11,6 +11,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit testy dialogů, přečíslování voleb a příkazu mluv.
+ * @author Jiří Jež
+ */
 class DialogTest {
 
     private HerniSvet svet;

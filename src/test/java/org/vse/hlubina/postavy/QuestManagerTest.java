@@ -10,6 +10,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit testy hlavního a vedlejšího questu ve všech variantách splnění.
+ * @author Jiří Jež
+ */
 class QuestManagerTest {
 
     private HerniSvet svet;

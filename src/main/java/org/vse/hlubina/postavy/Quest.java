@@ -4,6 +4,10 @@ import org.vse.hlubina.model.HerniSvet;
 
 import java.util.List;
 
+/**
+ * Jeden úkol (quest) a vyhodnocování jeho dílčích kroků.
+ * @author Jiří Jež
+ */
 public class Quest {
     private final String id;
     private final String nazev;
@@ -64,6 +68,7 @@ public class Quest {
         return splneny;
     }
 
+    /** Přepočítá všechny kroky; splněný úkol se zároveň označí jako aktivní (např. ošetření před přijetím). */
     public void vyhodnot(HerniSvet svet) {
         kroky.forEach(k -> k.vyhodnot(svet));
         boolean vseSplneno = !kroky.isEmpty() && kroky.stream().allMatch(Krok::isSplneno);
@@ -76,6 +81,7 @@ public class Quest {
         }
     }
 
+    /** Dílčí krok questu se svými podmínkami splnění. */
     public static class Krok {
         private final String id;
         private final String text;
@@ -105,6 +111,7 @@ public class Quest {
             return splneno;
         }
 
+        /** Vyhodnotí krok podle příznaků světa, výherního konce nebo ošetření kapitána. */
         void vyhodnot(HerniSvet svet) {
             boolean dlePriznaku = splnenoPriznaky.stream().anyMatch(svet::mamePriznak);
             boolean dleKonce = splnenoKoncemHry && svet.isKonec()

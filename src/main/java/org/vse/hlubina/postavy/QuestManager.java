@@ -8,6 +8,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+/**
+ * Správa questů načtených z questy.json a jejich výpis pro příkaz ukoly.
+ * @author Jiří Jež
+ */
 public class QuestManager {
     private static final String SOUBOR_QUESTY = "questy.json";
 
@@ -61,10 +65,12 @@ public class QuestManager {
         return new Quest(q.id(), q.nazev(), q.zadani(), q.odmena(), q.hlavni(), q.spousteciPriznak(), kroky);
     }
 
+    /** Přepočítá stav všech questů podle aktuálního stavu světa. */
     public void vyhodnot() {
         questy.forEach(q -> q.vyhodnot(svet));
     }
 
+    /** Vrátí textový přehled aktivních a splněných questů s odškrtnutými kroky. */
     public String vypisUkolu() {
         vyhodnot();
         return questy.stream()
