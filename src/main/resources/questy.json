@@ -1,0 +1,50 @@
+[
+  {
+    "id": "uniknout_z_kosatky",
+    "nazev": "Uniknout z Kosatky",
+    "zadani": "Zapni záložní proud ke kapsli, zjisti kód a unikni na hladinu.",
+    "odmena": "přežití",
+    "hlavni": true,
+    "spousteciPriznak": null,
+    "kroky": [
+      {
+        "id": "proud_kapsle",
+        "text": "Zapnout proud ke kapsli",
+        "splnenoPriznaky": ["jistic_zapnuty"],
+        "splnenoKoncemHry": false,
+        "splnenoOsetrenimKapitana": false
+      },
+      {
+        "id": "zjistit_kod",
+        "text": "Zjistit kód",
+        "splnenoPriznaky": ["kod_znam", "videl_zapisnik"],
+        "splnenoKoncemHry": false,
+        "splnenoOsetrenimKapitana": false
+      },
+      {
+        "id": "spustit_kapsli",
+        "text": "Spustit kapsli",
+        "splnenoPriznaky": [],
+        "splnenoKoncemHry": true,
+        "splnenoOsetrenimKapitana": false
+      }
+    ]
+  },
+  {
+    "id": "pomoc_kapitanovi",
+    "nazev": "Pomoc kapitánovi",
+    "zadani": "Přines kapitánovi lékárničku z ošetřovny.",
+    "odmena": "kód ke kapsli a možnost nejlepšího konce",
+    "hlavni": false,
+    "spousteciPriznak": "ukol_kapitan_prijat",
+    "kroky": [
+      {
+        "id": "osetrit_kapitana",
+        "text": "Přinést kapitánovi lékárničku z ošetřovny",
+        "splnenoPriznaky": ["kapitan_osetreny"],
+        "splnenoKoncemHry": false,
+        "splnenoOsetrenimKapitana": true
+      }
+    ]
+  }
+]
