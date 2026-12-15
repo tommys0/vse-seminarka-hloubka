@@ -72,16 +72,26 @@ public class Dialog {
             return npc.getJmeno() + " teď nemá co říct.";
         }
 
+        boolean uzMluvil = nalezeny.priznakPriZahajeni() != null && svet.mamePriznak(nalezeny.priznakPriZahajeni());
+        List<Volba> viditelne = vyfiltrujVolby(nalezeny.volby());
+        boolean maOtazku = viditelne.stream().anyMatch(v -> !v.ukonciDialog());
+        if (!maOtazku && nalezeny.hlaskaPoVycerpani() != null && !nalezeny.hlaskaPoVycerpani().isBlank()) {
+            return dosadKod(nalezeny.hlaskaPoVycerpani());
+        }
+
         if (nalezeny.priznakPriZahajeni() != null && !nalezeny.priznakPriZahajeni().isBlank()) {
             svet.nastavPriznak(nalezeny.priznakPriZahajeni());
         }
 
         this.aktivniNpc = npc;
         this.aktivniDialog = nalezeny;
-        this.aktualniVolby = vyfiltrujVolby(nalezeny.volby());
+        this.aktualniVolby = viditelne;
         this.aktivni = true;
 
-        return dosadKod(nalezeny.uvodniReplika()) + "\n" + formatujVolby(aktualniVolby);
+        String uvod = (uzMluvil && nalezeny.opakovanaReplika() != null && !nalezeny.opakovanaReplika().isBlank())
+                ? nalezeny.opakovanaReplika()
+                : nalezeny.uvodniReplika();
+        return dosadKod(uvod) + "\n" + formatujVolby(aktualniVolby);
     }
 
     /** Zpracuje číselnou volbu hráče (1 až N), aplikuje její důsledky a posune nebo ukončí dialog. */
@@ -103,7 +113,10 @@ public class Dialog {
         }
 
         aktualniVolby = vyfiltrujVolby(aktivniDialog.volby());
-        if (aktualniVolby.isEmpty()) {
+        boolean jenOdchod = aktivniDialog.hlaskaPoVycerpani() != null
+                && !aktivniDialog.hlaskaPoVycerpani().isBlank()
+                && aktualniVolby.stream().noneMatch(v -> !v.ukonciDialog());
+        if (aktualniVolby.isEmpty() || jenOdchod) {
             ukonci();
             return odpoved;
         }
@@ -193,6 +206,8 @@ public class Dialog {
             String npcId,
             String stav,
             String uvodniReplika,
+            String opakovanaReplika,
+            String hlaskaPoVycerpani,
             String priznakPriZahajeni,
             List<Volba> volby
     ) {
