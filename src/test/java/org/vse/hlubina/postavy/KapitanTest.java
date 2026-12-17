@@ -7,6 +7,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit testy stavového automatu kapitána a načítání npc.json.
+ * @author Jiří Jež
+ */
 class KapitanTest {
 
     @Test

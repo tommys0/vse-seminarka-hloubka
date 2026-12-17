@@ -3,13 +3,15 @@
     "npcId": "kapitan",
     "stav": "ZRANENY",
     "uvodniReplika": "Kapitán: „Petr… díky bohu. Mám zlomenou nohu, sám se nehnu.“",
+    "opakovanaReplika": "Kapitán: „Ještě něco potřebuješ?“",
+    "hlaskaPoVycerpani": "Kapitán: „Už jsem ti řekl všechno. Přines prosím lékárničku z ošetřovny.“",
     "priznakPriZahajeni": "mluvil_s_kapitanem",
     "volby": [
       {
         "text": "Jak se odsud dostanu?",
         "odpoved": "Kapitán: „Kapsle je vzadu, ale bez proudu se neotevře. Musíš ve strojovně zapnout hlavní jistič a pak zadat kód.“",
-        "skryjPriPriznaku": null,
-        "nastavPriznak": null,
+        "skryjPriPriznaku": "vi_o_jistici",
+        "nastavPriznak": "vi_o_jistici",
         "novyStavKapitana": null,
         "ukonciDialog": false
       },

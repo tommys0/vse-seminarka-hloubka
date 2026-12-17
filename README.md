@@ -315,14 +315,14 @@ MARIE
 - [x] Úvodní hláška MARIE na startu hry.
 
 Questy (kap. 6.7)
-- [ ] `questy.json` a `QuestManager`: hlavní quest „Uniknout z Kosatky“ (3 kroky: proud ke kapsli, zjistit kód, spustit kapsli), vedlejší „Pomoc kapitánovi“ (začne volbou 2, splní se lékárničkou).
-- [ ] Ošetření kapitána před přijetím questu zapíše quest rovnou jako splněný.
-- [ ] Krok „zjistit kód“ se splní, když kód řekne kapitán, **nebo** když hráč prohlédne zápisník (ten kód ukazuje také, plaketa je už jen doplňující předmět).
-- [ ] `UkolyPrikaz`: aktivní a splněné questy s odškrtnutými kroky.
+- [x] `questy.json` a `QuestManager`: hlavní quest „Uniknout z Kosatky“ (3 kroky: proud ke kapsli, zjistit kód, spustit kapsli), vedlejší „Pomoc kapitánovi“ (začne volbou 2, splní se lékárničkou).
+- [x] Ošetření kapitána před přijetím questu zapíše quest rovnou jako splněný.
+- [x] Krok „zjistit kód“ se splní, když kód řekne kapitán, **nebo** když hráč prohlédne zápisník (ten kód ukazuje také, plaketa je už jen doplňující předmět).
+- [x] `UkolyPrikaz`: aktivní a splněné questy s odškrtnutými kroky.
 
 Konce hry
 - [x] `konce.json` a třída `Konec`: „Oba přežili“, „Sám přežil“, „Došel kyslík“ včetně závěrečných textů. Výpis zbývajícího kyslíku.
-- [ ] Unit testy: stavový automat kapitána, přečíslování voleb, varování MARIE jen jednou, splnění questů ve všech variantách.
+- [x] Unit testy: stavový automat kapitána, přečíslování voleb, varování MARIE jen jednou, splnění questů ve všech variantách.
 
 ---
 

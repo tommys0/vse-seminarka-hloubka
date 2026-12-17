@@ -10,12 +10,17 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Společné načítání JSON souborů z resources přes Gson.
+ * @author Jiří Jež
+ */
 final class JsonNacitac {
     private static final Gson GSON = new Gson();
 
     private JsonNacitac() {
     }
 
+    /** Přečte JSON soubor z resources v UTF-8. Chybějící nebo rozbitý soubor vyhodí DataException. */
     static <T> T nacti(String soubor, Class<T> typ) {
         try (InputStream in = JsonNacitac.class.getResourceAsStream("/" + soubor)) {
             if (in == null) {
