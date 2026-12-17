@@ -26,6 +26,16 @@ public class Hra {
     private final QuestManager questManager;
     private final Map<String, Konec> konce;
 
+    /** Slovesa, která hráč přirozeně napíše (Parser už odstranil diakritiku), na názvy příkazů. */
+    private static final Map<String, String> ALIASY = Map.ofEntries(
+            Map.entry("prohledej", "prohledni"), Map.entry("prozkoumej", "prohledni"), Map.entry("prohlidni", "prohledni"),
+            Map.entry("seber", "vezmi"), Map.entry("vem", "vezmi"), Map.entry("zvedni", "vezmi"),
+            Map.entry("odloz", "poloz"), Map.entry("zahod", "poloz"),
+            Map.entry("bez", "jdi"), Map.entry("jit", "jdi"),
+            Map.entry("pouzit", "pouzij"), Map.entry("pouzi", "pouzij"),
+            Map.entry("promluv", "mluv"), Map.entry("mluvit", "mluv"),
+            Map.entry("pomoc", "napoveda"), Map.entry("help", "napoveda"));
+
     private boolean konec = false;
     private boolean cekaNaPotvrzeniKonce = false;
 
@@ -85,7 +95,7 @@ public class Hra {
 
     private String proved(String radek) {
         String[] tokeny = parser.rozparsuj(radek);
-        String nazev = tokeny[0];
+        String nazev = ALIASY.getOrDefault(tokeny[0], tokeny[0]);   // např. prohledej -> prohledni
         String[] parametry = Arrays.copyOfRange(tokeny, 1, tokeny.length);
 
         if (nazev.equals("konec")) {

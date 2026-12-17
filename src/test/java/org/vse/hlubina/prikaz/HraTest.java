@@ -20,6 +20,7 @@ class HraTest {
 
         assertTrue(hra.zpracujVstup("jdi predni").contains("zaseklé"));       // dveře jsou zavřené
         assertTrue(hra.zpracujVstup("123456").contains("zadej <kód>"));     // holé číslo = nápověda, ne chyba
+        assertTrue(hra.zpracujVstup("prohledej palanda").contains("páčidlo"));   // přirozené sloveso jako alias
         assertTrue(hra.zpracujVstup("prohledni palanda").contains("páčidlo"));
         hra.zpracujVstup("vezmi pacidlo");
         hra.zpracujVstup("pouzij pacidlo dvere");

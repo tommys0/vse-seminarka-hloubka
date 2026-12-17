@@ -15,6 +15,21 @@ Kompletní zadání: **GDD – Hlubina: útěk z ponorky** (kapitoly v tomto REA
 
 ---
 
+## Jak hru spustit
+
+Potřebuješ JDK 27 (nastaveno v `pom.xml`) a Maven.
+
+- **IntelliJ:** otevři projekt jako Maven projekt a spusť třídu `org.vse.Main`.
+- **Terminál:** `mvn -q compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=org.vse.Main`
+- **Testy:** `mvn clean test`
+
+Hra se ovládá příkazy, seznam vypíše `napoveda`. Začátek hry: `prohledni palanda`, `vezmi pacidlo`, `pouzij pacidlo dvere`, `jdi predni`. Příkazy se píšou bez diakritiky, na velikosti písmen nezáleží.
+
+- **Hudba:** soubor `hudba/salutations.mp3` není v repozitáři (autorská práva). Bez něj hra hraje potichu, nic nespadne. Hlasitost je v `nastaveni.json` (`hlasitostHudby`, 0 až 1).
+- **Uložené hry:** příkazy `uloz <název>` a `nahraj <název>`, soubory jsou ve složce `saves/` (git ji ignoruje).
+
+---
+
 ## Obsah
 
 1. [Rychlý přehled hry](#1-rychlý-přehled-hry)
@@ -275,25 +290,25 @@ Pravidla
 **Vlastník:** Antonín Hejna | Balíček: `prikaz` | Kapitoly GDD: 6.1 až 6.4, 6.6 (část), 6.8, 9
 
 Fáze 0
-- [ ] `Prikaz` (interface), `Hra` a `Main` tak, aby spuštění vypsalo úvod a čekalo na vstup (`>`). Pushnout jako první, aby bylo na čem integrovat.
+- [x] `Prikaz` (interface), `Hra` a `Main` tak, aby spuštění vypsalo úvod a čekalo na vstup (`>`). Pushnout jako první, aby bylo na čem integrovat.
 
 Vstup a smyčka (kap. 9)
-- [ ] `Parser`: malá/velká písmena, odstranění diakritiky, přebytečné mezery, prázdný řádek se přeskočí, rozdělení na příkaz a parametry.
-- [ ] `Hra.zpracujVstup(String)`: najde příkaz, spustí ho, po každém příkazu zavolá `QuestManager.vyhodnot()`, `Marie.zkontrolujVarovani(...)` a kontrolu konce hry.
-- [ ] `Konzole`: výzva `>`, čtení z `System.in`, výpis textů, úvodní text.
-- [ ] Režim dialogu: během aktivního dialogu fungují jen čísla odpovědí. Jiný vstup vrátí „Teď mluvíš s kapitánem. Vyber jednu z možností (1–N).“
-- [ ] Potvrzení `konec`: „Opravdu skončit? (ano/ne)“.
+- [x] `Parser`: malá/velká písmena, odstranění diakritiky, přebytečné mezery, prázdný řádek se přeskočí, rozdělení na příkaz a parametry.
+- [x] `Hra.zpracujVstup(String)`: najde příkaz, spustí ho, po každém příkazu zavolá `QuestManager.vyhodnot()`, `Marie.zkontrolujVarovani(...)` a kontrolu konce hry.
+- [x] `Konzole`: výzva `>`, čtení z `System.in`, výpis textů, úvodní text. *(vyřešeno jinak: čtení vstupu a výpis jsou přímo v `Main`)*
+- [x] Režim dialogu: během aktivního dialogu fungují jen čísla odpovědí. Jiný vstup vrátí „Teď mluvíš s kapitánem. Vyber jednu z možností (1–N).“
+- [x] Potvrzení `konec`: „Opravdu skončit? (ano/ne)“.
 
 Příkazy
-- [ ] `JdiPrikaz`: využije logiku pohybu z modelu (B). Po přesunu vypíše název velkými písmeny, popis, viditelné předměty, NPC, východy a řádek „Kyslík: N“. Když jde kapitán, přesune ho s hráčem.
-- [ ] `ProhledniPrikaz`: bez parametru popis lokality, s parametrem podrobný popis předmětu/objektu/NPC (v lokalitě nebo inventáři), odhalení skrytých věcí, nastavení příznaků (`videl_zapisnik`, `videl_plaketu`). Neúspěch „Nic takového tu nevidíš.“
-- [ ] `VezmiPrikaz`, `PolozPrikaz`, `InventarPrikaz`: hlášky „Nic takového tu není.“, „Víc toho neuneseš. Nejdřív něco polož.“, „To se vzít nedá.“, „Nic takového u sebe nemáš.“
-- [ ] `PouzijPrikaz`: platné kombinace z `interakce.json` (A), hlášky „To tady nemá žádný účinek.“, „Dveře už jsou otevřené.“ a spol. Napojení na `Kapitan.osetri()` a na kyslík u svíčky.
-- [ ] `ZadejPrikaz`: jen v lokalitě s příznakem cíle, formát 6 číslic („Kód má šest číslic.“, kyslík neubude), porovnání s `HerniSvet.getSpravnyKod()`, špatný kód −2 kyslíku, správný kód vyhodnotí konec (kapitán jde s hráčem = „Oba přežili“, jinak „Sám přežil“).
-- [ ] `StavPrikaz` (kyslík a stav kapitána s lokalitou), `NapovedaPrikaz` (seznam příkazů), `KonecPrikaz`.
-- [ ] `UlozPrikaz`, `NahrajPrikaz` jako tenké obaly nad `SaveManager` (A), zablokované během dialogu.
-- [ ] `hlasky.json`: obecné chybové texty a text nápovědy (neznámý příkaz „Tomu nerozumím. Napiš napoveda pro seznam příkazů.“, „Kam chceš jít?“, „Co chceš vzít?“, „S kým chceš mluvit?“ ...).
-- [ ] Unit testy přes `Hra.zpracujVstup(...)`: všechny chybové situace z tabulky v kap. 9 (žádná nesmí změnit stav ani spotřebovat kyslík).
+- [x] `JdiPrikaz`: využije logiku pohybu z modelu (B). Po přesunu vypíše název velkými písmeny, popis, viditelné předměty, NPC, východy a řádek „Kyslík: N“. Když jde kapitán, přesune ho s hráčem.
+- [x] `ProhledniPrikaz`: bez parametru popis lokality, s parametrem podrobný popis předmětu/objektu/NPC (v lokalitě nebo inventáři), odhalení skrytých věcí, nastavení příznaků (`videl_zapisnik`, `videl_plaketu`). Neúspěch „Nic takového tu nevidíš.“
+- [x] `VezmiPrikaz`, `PolozPrikaz`, `InventarPrikaz`: hlášky „Nic takového tu není.“, „Víc toho neuneseš. Nejdřív něco polož.“, „To se vzít nedá.“, „Nic takového u sebe nemáš.“
+- [x] `PouzijPrikaz`: platné kombinace z `interakce.json` (A), hlášky „To tady nemá žádný účinek.“, „Dveře už jsou otevřené.“ a spol. Napojení na `Kapitan.osetri()` a na kyslík u svíčky.
+- [x] `ZadejPrikaz`: jen v lokalitě s příznakem cíle, formát 6 číslic („Kód má šest číslic.“, kyslík neubude), porovnání s `HerniSvet.getSpravnyKod()`, špatný kód −2 kyslíku, správný kód vyhodnotí konec (kapitán jde s hráčem = „Oba přežili“, jinak „Sám přežil“).
+- [x] `StavPrikaz` (kyslík a stav kapitána s lokalitou), `NapovedaPrikaz` (seznam příkazů), `KonecPrikaz`.
+- [x] `UlozPrikaz`, `NahrajPrikaz` jako tenké obaly nad `SaveManager` (A), zablokované během dialogu.
+- [x] `hlasky.json`: obecné chybové texty a text nápovědy (neznámý příkaz „Tomu nerozumím. Napiš napoveda pro seznam příkazů.“, „Kam chceš jít?“, „Co chceš vzít?“, „S kým chceš mluvit?“ ...). *(vyřešeno jinak: texty hlášek jsou přímo ve třídách příkazů)*
+- [ ] Unit testy přes `Hra.zpracujVstup(...)`: všechny chybové situace z tabulky v kap. 9 (žádná nesmí změnit stav ani spotřebovat kyslík). *(zatím: `HraTest` projde celou hru, `ParserTest` testuje parser; chybí testy jednotlivých chybových hlášek)*
 
 ### Člen D: NPC, dialogy, questy, MARIE a konce hry
 **Vlastník:** Jiří Jež | Balíček: `postavy` | Kapitoly GDD: 5, 6.6, 6.7, konce z kap. 1 a 6.8
@@ -330,13 +345,13 @@ Konce hry
 
 Dělá se, až jsou hotové bloky A až D (společně, nejlépe jeden večer).
 
-- [ ] Spojit všechny bloky v `Main`: načtení dat → vytvoření `HerniSvet` → `Hra` → `Konzole`.
-- [ ] Projít ukázku A i B z GDD (kap. 10) a porovnat výstup s textem.
-- [ ] Projít všechny testovací scénáře z kapitoly 6.
-- [ ] Doladit texty (diakritika ve výpisu, formát výpisu lokality).
-- [ ] Zkontrolovat, že přidání nové místnosti/předmětu jde **jen úpravou dat** bez zásahu do kódu.
-- [ ] Ověřit save/load uprostřed hry (MARIE neradí kroky, které už jsou hotové).
-- [ ] Vyčistit `.idea`, doplnit do README návod ke spuštění (`mvn compile exec:java` nebo spuštění v IDE).
+- [x] Spojit všechny bloky v `Main`: načtení dat → vytvoření `HerniSvet` → `Hra` → `Konzole`. *(místo `Konzole` čte vstup `Main`)*
+- [x] Projít ukázku A i B z GDD (kap. 10) a porovnat výstup s textem.
+- [x] Projít všechny testovací scénáře z kapitoly 6. *(výhra o samotě je v `HraTest`, výhra s kapitánem a prohra ověřeny ručně)*
+- [x] Doladit texty (diakritika ve výpisu, formát výpisu lokality).
+- [x] Zkontrolovat, že přidání nové místnosti/předmětu jde **jen úpravou dat** bez zásahu do kódu.
+- [x] Ověřit save/load uprostřed hry (MARIE neradí kroky, které už jsou hotové).
+- [x] Návod ke spuštění je v README (sekce „Jak hru spustit“). Složka `.idea` zatím zůstává v repozitáři.
 - [ ] Odevzdání: dokumentace, případné diagramy tříd podle zadání předmětu.
 
 ---

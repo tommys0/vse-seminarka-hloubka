@@ -1,5 +1,7 @@
 package org.vse.hlubina.zvuk;
 
+import javazoom.jl.decoder.JavaLayerException;
+import javazoom.jl.player.JavaSoundAudioDevice;
 import javazoom.jl.player.Player;
 
 import java.io.BufferedInputStream;
@@ -18,8 +20,16 @@ public class Hudba {
     private volatile Player prehravac;
     private Thread vlakno;
 
+    private final float hlasitost;
+
     public Hudba(Path soubor) {
+        this(soubor, 1.0);
+    }
+
+    /** hlasitost: 0 až 1, kolikrát hlasitější je nahrávka oproti původní (1 = beze změny). */
+    public Hudba(Path soubor, double hlasitost) {
         this.soubor = soubor;
+        this.hlasitost = (float) Math.max(0, Math.min(1, hlasitost));
     }
 
     /** Spustí hudbu. Vrací false, když není co přehrávat (chybí soubor) nebo už hraje. */
@@ -49,12 +59,30 @@ public class Hudba {
     private void prehravejDokola() {
         while (hraje) {
             try (InputStream in = new BufferedInputStream(Files.newInputStream(soubor))) {
-                prehravac = new Player(in);
+                prehravac = new Player(in, new ZtlumenyZvuk(hlasitost));
                 prehravac.play();
-            } catch (IOException | RuntimeException | javazoom.jl.decoder.JavaLayerException e) {
+            } catch (IOException | RuntimeException | JavaLayerException e) {
                 // bez zvukové karty nebo se špatným souborem hra pokračuje potichu
                 hraje = false;
             }
+        }
+    }
+
+    /** Zvuková karta, která před přehráním ztiší vzorky (JLayer sám hlasitost nemá). */
+    private static class ZtlumenyZvuk extends JavaSoundAudioDevice {
+        private final float hlasitost;
+
+        ZtlumenyZvuk(float hlasitost) {
+            this.hlasitost = hlasitost;
+        }
+
+        @Override
+        protected void writeImpl(short[] samples, int offs, int len) throws JavaLayerException {
+            short[] tisi = new short[len];
+            for (int i = 0; i < len; i++) {
+                tisi[i] = (short) (samples[offs + i] * hlasitost);
+            }
+            super.writeImpl(tisi, 0, len);
         }
     }
 }

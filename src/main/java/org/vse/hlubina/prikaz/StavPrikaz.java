@@ -17,7 +17,7 @@ public class StavPrikaz implements Prikaz {
 
     @Override
     public String proved(String[] parametry) {
-        StringBuilder sb = new StringBuilder("Kyslík: " + svet.getKyslik());
+        StringBuilder sb = new StringBuilder("Kyslík: " + Math.max(0, svet.getKyslik()));
         Kapitan kapitan = svet.getKapitan();
         if (kapitan != null) {
             sb.append("\nKapitán: ").append(kapitan.getStavText())
