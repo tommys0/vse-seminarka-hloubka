@@ -1,5 +1,9 @@
 package org.vse.hlubina.model;
 
+/**
+ * Přenosný předmět (páčidlo, zápisník, lékárnička...). Je neměnný, kde leží a zda je odhalený,
+ * si pamatuje {@link HerniSvet}. Skrytý předmět se objeví až po prohlédnutí objektu, který ho odhaluje.
+ */
 public class Predmet {
     private final String id;
     private final String nazev;
