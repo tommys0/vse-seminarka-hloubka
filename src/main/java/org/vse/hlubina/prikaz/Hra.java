@@ -8,6 +8,7 @@ import org.vse.hlubina.postavy.Konec;
 import org.vse.hlubina.postavy.Marie;
 import org.vse.hlubina.postavy.MluvPrikaz;
 import org.vse.hlubina.postavy.Npc;
+import org.vse.hlubina.postavy.QuestManager;
 import org.vse.hlubina.save.SaveManager;
 
 import java.util.Arrays;
@@ -22,6 +23,7 @@ public class Hra {
     private final Map<String, Prikaz> prikazy = new LinkedHashMap<>();
     private final Dialog dialog;
     private final Marie marie;
+    private final QuestManager questy;
     private final Map<String, Konec> konce;
 
     /** Slovesa, která hráč přirozeně napíše (Parser už odstranil diakritiku), na názvy příkazů. */
@@ -40,6 +42,7 @@ public class Hra {
     public Hra(HerniSvet svet, Nastaveni nastaveni) {
         this.svet = svet;
         this.marie = new Marie(svet);
+        this.questy = new QuestManager(svet);
         this.dialog = new Dialog(svet, svet::getSpravnyKod);
         this.konce = Konec.nactiKonce();
         SaveManager save = new SaveManager(marie);
@@ -58,7 +61,7 @@ public class Hra {
         registruj(new ZadejPrikaz(svet, nastaveni));
         registruj(new InventarPrikaz(svet));
         registruj(new StavPrikaz(svet));
-        registruj(new UkolyPrikaz(svet));
+        registruj(new UkolyPrikaz(questy));
         registruj(new NapovedaPrikaz());
         registruj(new UlozPrikaz(svet, save));
         registruj(new NahrajPrikaz(svet, save));
@@ -106,7 +109,11 @@ public class Hra {
         if (prikaz == null) {
             return "Tomu nerozumím. Napiš napoveda pro seznam příkazů.";
         }
-        return prikaz.proved(parametry);
+        String odpoved = prikaz.proved(parametry);
+        if (nazev.equals("nahraj")) {
+            questy.synchronizuj();   // úkoly splněné v načtené hře se znovu neoznamují
+        }
+        return odpoved;
     }
 
     /** Během dialogu fungují jen čísla odpovědí (GDD kap. 6.6). */
@@ -136,16 +143,24 @@ public class Hra {
     /** Po každém příkazu: konec hry (kyslík, kód) nebo varování MARIE o nízkém kyslíku. */
     private String poPrikazu(String odpoved) {
         StringBuilder sb = new StringBuilder(odpoved);
+        pripoj(sb, questy.vyhodnot(), "\n");   // "Úkol splněn: ..."
         if (svet.isKonec()) {
             konec = true;
             Konec k = konce.get(svet.getIdKonce());
-            if (!odpoved.isEmpty()) {
-                sb.append("\n\n");
-            }
-            sb.append(k == null ? "KONEC" : k.formatujVypis(svet.getKyslik()));
+            pripoj(sb, k == null ? "KONEC" : k.formatujVypis(svet.getKyslik()), "\n\n");
         } else if (!dialog.jeAktivni()) {
-            marie.zkontrolujVarovani(svet.getKyslik()).ifPresent(varovani -> sb.append("\n\n").append(varovani));
+            marie.zkontrolujVarovani(svet.getKyslik()).ifPresent(varovani -> pripoj(sb, varovani, "\n\n"));
         }
         return sb.toString();
+    }
+
+    private static void pripoj(StringBuilder sb, String text, String oddelovac) {
+        if (text.isEmpty()) {
+            return;
+        }
+        if (sb.length() > 0) {
+            sb.append(oddelovac);
+        }
+        sb.append(text);
     }
 }

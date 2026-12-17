@@ -1,0 +1,22 @@
+[
+  {
+    "id": "uniknout",
+    "nazev": "Uniknout z Kosatky",
+    "typ": "hlavní úkol",
+    "zobrazitPriPriznaku": [],
+    "kroky": [
+      { "text": "Zapnout proud ke kapsli", "splnenoPriznaky": ["jistic_zapnuty"] },
+      { "text": "Zjistit kód", "splnenoPriznaky": ["kod_znam", "videl_zapisnik"] },
+      { "text": "Spustit kapsli", "splnenoPriznaky": ["kapsle_spustena"] }
+    ]
+  },
+  {
+    "id": "kapitan",
+    "nazev": "Pomoc kapitánovi",
+    "typ": "vedlejší úkol",
+    "zobrazitPriPriznaku": ["ukol_kapitan_prijat", "kapitan_osetreny"],
+    "kroky": [
+      { "text": "Přinést kapitánovi lékárničku z ošetřovny", "splnenoPriznaky": ["kapitan_osetreny"] }
+    ]
+  }
+]
