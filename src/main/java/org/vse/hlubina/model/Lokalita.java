@@ -2,6 +2,10 @@ package org.vse.hlubina.model;
 
 import java.util.List;
 
+/**
+ * Jedna místnost ponorky. Je neměnná. Sousedy odkazuje přes id, ne přes objekty,
+ * protože data se načítají z lokality.json (viz také {@link Pruchod} pro podmíněné průchody).
+ */
 public class Lokalita {
     private final String id;
     private final String nazev;

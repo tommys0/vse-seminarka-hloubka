@@ -1,5 +1,9 @@
 package org.vse.hlubina.model;
 
+/**
+ * Pevný objekt v lokalitě (dveře, palanda, jistič), který hráč nemůže vzít, jen prohlížet nebo použít.
+ * Je neměnný, jeho stav (např. zapnutý jistič) je v příznacích {@link HerniSvet}.
+ */
 public class Objekt {
     private final String id;
     private final String nazev;
