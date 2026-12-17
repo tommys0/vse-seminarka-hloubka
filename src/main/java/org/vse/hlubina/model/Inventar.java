@@ -3,6 +3,7 @@ package org.vse.hlubina.model;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Inventář hráče s pevnou kapacitou. Každý předmět v něm může být nejvýš jednou. */
 public class Inventar {
     private final int kapacita;
     private final List<Predmet> predmety = new ArrayList<>();
@@ -23,6 +24,7 @@ public class Inventar {
         return true;
     }
 
+    /** Vrátí true, když předmět v inventáři byl a odebral se. */
     public boolean odeber(String idPredmetu) {
         return predmety.removeIf(p -> p.getId().equals(idPredmetu));
     }
