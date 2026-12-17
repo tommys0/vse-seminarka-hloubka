@@ -11,6 +11,10 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit testy dialogů, přečíslování voleb a příkazu mluv.
+ * @author Jiří Jež
+ */
 class DialogTest {
 
     private HerniSvet svet;
@@ -110,6 +114,39 @@ class DialogTest {
         String vysledek = mluv.proved(new String[]{"kapitan"});
         assertTrue(vysledek.contains("Kapitán:"));
         assertTrue(dialog.jeAktivni());
+    }
+
+    @Test
+    void zranenyKapitanSeNeopakujePoVycerpaniVoleb() {
+        String prvni = dialog.zahaj(kapitan);
+        assertTrue(prvni.contains("Petr… díky bohu"));
+        String poVolbe1 = dialog.odpovez(1);
+        assertTrue(svet.mamePriznak("vi_o_jistici"));
+        assertFalse(poVolbe1.contains("Jak se odsud dostanu?"));
+        dialog.odpovez(2); // Musim jit.
+        assertFalse(dialog.jeAktivni());
+
+        String druhy = dialog.zahaj(kapitan);
+        assertTrue(druhy.contains("Ještě něco potřebuješ?"));
+        assertFalse(druhy.contains("Petr… díky bohu"));
+        assertTrue(druhy.contains("1) Jaký je kód ke kapsli?"));
+        assertTrue(druhy.contains("2) Musím jít."));
+
+        // po posledni otazce se dialog rovnou uzavre
+        String poVolbeKod = dialog.odpovez(1);
+        assertTrue(poVolbeKod.contains("Nový úkol: Pomoc kapitánovi"));
+        assertFalse(dialog.jeAktivni());
+
+        // dalsi osloveni zraneneho kapitana uz jen pripomene lekarnicku bez menu
+        String treti = dialog.zahaj(kapitan);
+        assertFalse(dialog.jeAktivni());
+        assertTrue(treti.contains("Už jsem ti řekl všechno"));
+
+        // po osetreni se ale normalne otevre dialog pro osetreneho kapitana
+        kapitan.osetri();
+        String osetreny = dialog.zahaj(kapitan);
+        assertTrue(dialog.jeAktivni());
+        assertTrue(osetreny.contains("Pojďte se mnou."));
     }
 
     @Test

@@ -7,6 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
+/**
+ * Společná třída pro herní postavy (NPC) a jejich načítání z npc.json.
+ * @author Jiří Jež
+ */
 public class Npc {
     private static final String SOUBOR_NPC = "npc.json";
 
@@ -64,6 +68,7 @@ public class Npc {
         return vsudeDostupne;
     }
 
+    /** Vrací true, pokud je postava v dané lokalitě (nebo je dostupná všude, např. MARIE). */
     public boolean jeVLokalite(String lokalitaId) {
         return vsudeDostupne || Objects.equals(idLokality, lokalitaId);
     }
@@ -76,6 +81,7 @@ public class Npc {
         this.aktualniStav = aktualniStav;
     }
 
+    /** Načte všechny postavy z npc.json (pro kapitána vytvoří instanci třídy Kapitan). */
     public static Map<String, Npc> nactiNpc() {
         return nactiNpc(SOUBOR_NPC);
     }

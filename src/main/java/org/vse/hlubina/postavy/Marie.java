@@ -11,6 +11,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+/**
+ * Palubní počítač MARIE: nápovědy podle postupu a jednorázová varování při nízkém kyslíku.
+ * @author Jiří Jež
+ */
 public class Marie extends Npc {
     private static final String SOUBOR_MARIE = "marie.json";
 
@@ -55,6 +59,7 @@ public class Marie extends Npc {
         return uvodniHlaska;
     }
 
+    /** Vrátí nápovědu k prvnímu nesplněnému kroku hry (mluv marie). */
     public String nahoda() {
         return napovedy.stream()
                 .filter(n -> !jeKrokSplnen(n))
@@ -71,6 +76,7 @@ public class Marie extends Npc {
         return priznak || predmet;
     }
 
+    /** Zkontroluje prahy kyslíku (10 a 5); každé varování zazní nejvýš jednou za hru. */
     public Optional<String> zkontrolujVarovani(int kyslik) {
         List<Varovani> nova = varovani.stream()
                 .filter(v -> kyslik <= v.limitKysliku() && !zobrazenaVarovani.contains(v.limitKysliku()))
@@ -83,10 +89,12 @@ public class Marie extends Npc {
         return Optional.of(nova.getFirst().text());
     }
 
+    /** Vrátí už zobrazené prahy varování (pro uložení hry). */
     public Set<Integer> getZobrazenaVarovani() {
         return Collections.unmodifiableSet(zobrazenaVarovani);
     }
 
+    /** Obnoví už zobrazená varování po načtení uložené hry. */
     public void nastavZobrazenaVarovani(Collection<Integer> limity) {
         zobrazenaVarovani.clear();
         if (limity != null) {

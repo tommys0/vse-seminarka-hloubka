@@ -29,7 +29,6 @@ public class ZadejPrikaz implements Prikaz {
             return "Kód má " + slovo(nastaveni.delkaKodu()) + " číslic.";
         }
         if (kod.equals(svet.getSpravnyKod())) {
-            svet.nastavPriznak("kapsle_spustena");   // poslední krok hlavního úkolu
             svet.ukonciHru(svet.kapitanJdeSHracem() ? Konec.OBA_PREZILI : Konec.SAM_PREZIL);
             return "";   // závěrečný text vypíše Hra
         }

@@ -13,6 +13,10 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit testy nápověd MARIE a jednorázových varování při nízkém kyslíku.
+ * @author Jiří Jež
+ */
 class MarieTest {
 
     private HerniSvet svet;

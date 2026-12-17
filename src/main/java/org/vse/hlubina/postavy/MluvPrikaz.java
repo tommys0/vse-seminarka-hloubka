@@ -6,6 +6,10 @@ import org.vse.hlubina.prikaz.Prikaz;
 import java.util.Locale;
 import java.util.Map;
 
+/**
+ * Příkaz mluv: zahájí rozhovor s NPC v aktuální lokalitě, MARIE funguje všude.
+ * @author Jiří Jež
+ */
 public class MluvPrikaz implements Prikaz {
     private final HerniSvet svet;
     private final Map<String, Npc> npcMapa;
@@ -24,6 +28,7 @@ public class MluvPrikaz implements Prikaz {
         return "mluv";
     }
 
+    /** Zpracuje příkaz mluv podle zadaného ID postavy. */
     @Override
     public String proved(String[] parametry) {
         if (parametry == null || parametry.length == 0 || parametry[0] == null || parametry[0].isBlank()) {

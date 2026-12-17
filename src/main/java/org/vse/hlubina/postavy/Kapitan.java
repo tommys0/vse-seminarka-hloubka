@@ -2,6 +2,10 @@ package org.vse.hlubina.postavy;
 
 import java.util.List;
 
+/**
+ * Kapitán Novotný a jeho stavový automat (zraněný, ošetřený, jde s hráčem).
+ * @author Jiří Jež
+ */
 public class Kapitan extends Npc {
     public enum Stav { ZRANENY, OSETRENY, JDE_S_HRACEM }
 
@@ -27,6 +31,7 @@ public class Kapitan extends Npc {
         return stav == Stav.JDE_S_HRACEM;
     }
 
+    /** Ošetří zraněného kapitána (přechod ZRANENY -> OSETRENY). */
     public void osetri() {
         if (stav == Stav.ZRANENY) {
             stav = Stav.OSETRENY;
@@ -34,6 +39,7 @@ public class Kapitan extends Npc {
         }
     }
 
+    /** Připojí ošetřeného kapitána k hráči (přechod OSETRENY -> JDE_S_HRACEM). */
     public boolean pripojSeKHraci() {
         if (stav != Stav.OSETRENY) {
             return false;
@@ -43,6 +49,7 @@ public class Kapitan extends Npc {
         return true;
     }
 
+    /** Nechá kapitána čekat v zadané lokalitě (návrat JDE_S_HRACEM -> OSETRENY). */
     public boolean pockejTady(String idLokality) {
         if (stav != Stav.JDE_S_HRACEM) {
             return false;
@@ -59,11 +66,12 @@ public class Kapitan extends Npc {
         return pockejTady(getIdLokality());
     }
 
+    /** Přesune kapitána do zadané lokality (volá se při pohybu s hráčem). */
     public void presunNaLokalitu(String id) {
         setIdLokality(id);
     }
 
-    // pro nacteni ulozene hry
+    /** Nastaví stav kapitána přímo (pro načtení uložené hry). */
     public void nastavStav(Stav novyStav) {
         if (novyStav != null) {
             this.stav = novyStav;
@@ -71,6 +79,7 @@ public class Kapitan extends Npc {
         }
     }
 
+    /** Krátký český popis aktuálního stavu pro příkaz stav. */
     public String getStavText() {
         return switch (stav) {
             case ZRANENY -> "zraněný";
@@ -79,6 +88,7 @@ public class Kapitan extends Npc {
         };
     }
 
+    /** Hláška po ošetření kapitána s dosazeným kódem kapsle. */
     public String textPoOsetreni(String kod) {
         return "Obvázal jsi kapitánovi nohu.\nKapitán: „Díky. Kód ke kapsli je " + kod + ".“";
     }

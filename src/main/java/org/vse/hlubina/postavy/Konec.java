@@ -5,6 +5,10 @@ import org.vse.hlubina.data.DataException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Konec hry načtený z konce.json a formátování závěrečného výpisu.
+ * @author Jiří Jež
+ */
 public class Konec {
     public static final String OBA_PREZILI = "oba_prezili";
     public static final String SAM_PREZIL = "sam_prezil";
@@ -46,10 +50,12 @@ public class Konec {
         return text;
     }
 
+    /** Sestaví závěrečný text s názvem konce a zbývajícím kyslíkem (minimálně 0). */
     public String formatujVypis(int zbyvajiciKyslik) {
         return text + "\n\nKONEC: " + nazev + "\nZbývající kyslík: " + Math.max(0, zbyvajiciKyslik);
     }
 
+    /** Načte všechny konce hry z konce.json. */
     public static Map<String, Konec> nactiKonce() {
         return nactiKonce(SOUBOR_KONCE);
     }
