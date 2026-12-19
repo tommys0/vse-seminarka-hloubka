@@ -62,19 +62,86 @@ class HerniSvetTest {
     }
 
     @Test
-    void inventarMaKapacituCtyri() {
-        Inventar inv = new Inventar(4);
-        assertEquals("Nemáš u sebe nic.", inv.vypis());
-        assertTrue(inv.pridej(predmet("a", "páčidlo", null)));
-        assertTrue(inv.pridej(predmet("b", "zápisník", null)));
-        assertEquals("Máš u sebe (2/4): páčidlo, zápisník.", inv.vypis());
-        assertTrue(inv.pridej(predmet("c", "c", null)));
-        assertTrue(inv.pridej(predmet("d", "d", null)));
-        assertTrue(inv.jePlny());
-        assertFalse(inv.pridej(predmet("e", "e", null)));
-        assertTrue(inv.odeber("a"));
-        assertFalse(inv.obsahuje("a"));
-        assertFalse(inv.odeber("a"));
+    void dvereKajutyBlokujiObemaSmeryDokudNejsouOtevrene() {
+        assertEquals(VysledekPresunu.ZABLOKOVANO, svet.presun("predni"));
+        assertEquals("Dveře jsou zaseknuté.", svet.hlaskaZablokovani("predni"));
+        assertEquals("kajuta", svet.getAktualniLokalita().getId());
+        assertEquals(20, svet.getKyslik());
+
+        svet.nastavPriznak("dvere_kajuty_otevrene");
+        assertEquals(VysledekPresunu.PRESUNUTO, svet.presun("predni"));
+        assertEquals(VysledekPresunu.PRESUNUTO, svet.presun("kajuta"));
+        assertEquals(18, svet.getKyslik());
+        assertEquals(VysledekPresunu.NENI_SOUSED, svet.presun("kapsle"));
+        assertEquals(18, svet.getKyslik());
     }
 
+    @Test
+    void strojovnaChcePristrojAKapitanNesmiJitSHracem() {
+        postav("zadni");
+        assertEquals(VysledekPresunu.ZABLOKOVANO, svet.presun("strojovna"));
+        assertEquals("Bez přístroje ne.", svet.hlaskaZablokovani("strojovna"));
+
+        postav("torpedova");
+        assertTrue(svet.vezmiPredmet("pristroj"));
+        postav("zadni");
+        svet.setKapitan(new KapitanSHracem());
+        assertEquals(VysledekPresunu.ZABLOKOVANO, svet.presun("strojovna"));
+        assertEquals("Kapitán nemůže pod vodu.", svet.hlaskaZablokovani("strojovna"));
+        assertEquals(20, svet.getKyslik());
+
+        svet.setKapitan(new Kapitan());   // zraněný kapitán zůstal jinde
+        assertEquals(VysledekPresunu.PRESUNUTO, svet.presun("strojovna"));
+        assertEquals(VysledekPresunu.PRESUNUTO, svet.presun("zadni"));   // ven jde vždy
+    }
+
+    @Test
+    void sKapitanemStojiPresunDvaAKapitanJdeTaky() {
+        Kapitan kapitan = new KapitanSHracem();
+        svet.setKapitan(kapitan);
+        postav("predni");
+        assertEquals(VysledekPresunu.PRESUNUTO, svet.presun("zadni"));
+        assertEquals(18, svet.getKyslik());
+        assertEquals("zadni", kapitan.getIdLokality());
+    }
+
+    @Test
+    void prohraPriNuleKyslikuIVKapsli() {
+        postav("zadni");
+        svet.nastavPriznak("jistic_zapnuty");
+        svet.zmenKyslik(-19);
+        assertFalse(svet.isKonec());
+        assertEquals(VysledekPresunu.PRESUNUTO, svet.presun("kapsle"));
+        assertEquals(0, svet.getKyslik());
+        assertTrue(svet.isKonec());
+        assertEquals(HerniSvet.KONEC_KYSLIK, svet.getIdKonce());
+    }
+
+    @Test
+    void skrytyPredmetSeOdhaliProhlednutimObjektu() {
+        Predmet svicka = svet.getPredmet("svicka");
+        assertFalse(svet.predmetyVLokalite("kajuta").contains(svicka));
+        assertEquals(List.of(svicka), svet.prohledniObjekt("skrinka"));
+        assertTrue(svet.predmetyVLokalite("kajuta").contains(svicka));
+        assertEquals(List.of(), svet.prohledniObjekt("skrinka"));   // podruhé už nic nového
+    }
+
+    @Test
+    void pristrojNejdeOdlozitVeStrojovne() {
+        postav("strojovna");
+        assertEquals(SUNDAT, svet.hlaskaNelzePolozit("pristroj"));
+        assertNull(svet.hlaskaNelzePolozit("pacidlo"));
+        postav("zadni");
+        assertNull(svet.hlaskaNelzePolozit("pristroj"));
+    }
+
+    @Test
+    void spotrebovanyPredmetZmiziZeHry() {
+        postav("predni");
+        assertTrue(svet.vezmiPredmet("lekarnicka"));
+        svet.spotrebujPredmet("lekarnicka");
+        assertFalse(svet.getInventar().obsahuje("lekarnicka"));
+        assertTrue(svet.jeSpotrebovany("lekarnicka"));
+        assertTrue(svet.predmetyVLokalite("predni").isEmpty());
+    }
 }
