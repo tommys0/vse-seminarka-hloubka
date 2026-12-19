@@ -26,7 +26,7 @@ public final class VypisLokality {
             sb.append('\n');
         }
         if (svet.getKapitan() != null && svet.getKapitan().jeVLokalite(lokalita.getId())) {
-            sb.append("Je tu: kapitán Novotný\n");
+            sb.append("Je tu: ").append(svet.getKapitan().getJmeno()).append('\n');
         }
         sb.append("Východy: ").append(String.join(", ", lokalita.getSousede())).append('\n');
         sb.append("Kyslík: ").append(Math.max(0, svet.getKyslik()));
